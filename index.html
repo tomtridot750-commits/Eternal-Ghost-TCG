@@ -178,7 +178,7 @@
   </div><div id="packlog" class="log" aria-live="polite"></div><div id="packresult" class="result hidden"></div></div></section>
   <section id="collection" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Tes trésors</div><h2>Ma collection</h2><p class="muted">Chaque carte obtenue reste dans ta collection sur cet appareil.</p><div id="collectioncards" class="cards"></div><div id="collectionlog" class="log"></div></div></section>
   <section id="crafting" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le savoir des anciens</div><h2>Atelier de fabrication</h2><p class="muted">Utilise les matériaux récupérés pendant tes victoires pour fabriquer des fragments ou reconstituer les cartes des boss.</p><div id="craftInventory" class="craft-inventory"></div><h3>Recettes de fabrication</h3><div id="craftRecipes" class="craft-recipes"></div><div id="craftLog" class="log" aria-live="polite"></div></div></section>
-  <section id="adventure" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le monde t’attend</div><h2>Mode aventure</h2><p class="muted">Choisis jusqu’à trois cartes, puis lance tes combats automatiques contre les créatures et le boss de chaque royaume.</p><div id="zones"></div><div id="worldLevelSelect" class="zone hidden"><button class="back" id="backToWorlds">← Retour aux mondes</button><h3>Forêt des Ombres · 10 niveaux</h3><p class="muted">Progresse à travers trois vagues par niveau. Le niveau 5 abrite un mini-boss ; le niveau 10 mène au boss du monde.</p><div id="forestLevelGrid" class="world-level-grid"></div></div><div id="teamSelect" class="zone hidden"><h3>Constitue ton équipe</h3><p class="muted">Sélectionne 1 à 3 cartes de ta collection.</p><div id="teamCards" class="team-grid"></div><button id="startBattle" class="primary">Lancer le combat</button><button id="cancelBattle" class="small-btn">Annuler</button></div><div id="battleArena" class="battle-arena hidden"><div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div><div id="battleAction" class="battle-action" aria-live="polite">Les adversaires approchent…</div><div id="battleIntro" class="battle-intro hidden" aria-live="assertive"><div class="intro-kicker">Un nouvel adversaire approche</div><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption">PRÉPARE-TOI AU COMBAT</div></div><div id="battleEnemy" class="battle-unit"></div><div class="battle-vs">⚔</div><div id="battleTeam" class="battle-team"></div><div id="battleLog" class="battle-log" aria-live="polite"></div><button id="battleContinue" class="primary hidden">Continuer</button></div><div id="adventurelog" class="log"></div></div></section>
+  <section id="adventure" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le monde t’attend</div><h2>Mode aventure</h2><p class="muted">Choisis jusqu’à trois cartes, puis lance tes combats automatiques contre les créatures et le boss de chaque royaume.</p><div id="zones"></div><div id="worldLevelSelect" class="zone hidden"><button class="back" id="backToWorlds">← Retour aux mondes</button><div class="eyebrow" id="worldEyebrow">MONDE 1</div><h3 id="worldName">Forêt des Ombres</h3><p class="muted" id="worldDescription"></p><p class="muted">Choisis ton étape. Chaque niveau terminé ouvre uniquement le suivant ; les niveaux déjà franchis restent rejouables.</p><div id="forestLevelGrid" class="world-level-grid"></div></div><div id="teamSelect" class="zone hidden"><h3>Constitue ton équipe</h3><p class="muted">Sélectionne 1 à 3 cartes de ta collection.</p><div id="teamCards" class="team-grid"></div><button id="startBattle" class="primary">Lancer le combat</button><button id="cancelBattle" class="small-btn">Annuler</button></div><div id="battleArena" class="battle-arena hidden"><div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div><div id="battleAction" class="battle-action" aria-live="polite">Les adversaires approchent…</div><div id="battleIntro" class="battle-intro hidden" aria-live="assertive"><div class="intro-kicker">Un nouvel adversaire approche</div><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption">PRÉPARE-TOI AU COMBAT</div></div><div id="battleEnemy" class="battle-unit"></div><div class="battle-vs">⚔</div><div id="battleTeam" class="battle-team"></div><div id="battleLog" class="battle-log" aria-live="polite"></div><button id="battleContinue" class="primary hidden">Continuer</button></div><div id="adventurelog" class="log"></div></div></section>
  </main>
 </div>
 <div id="victoryOverlay" class="victory-overlay" aria-hidden="true"><div class="victory-panel"><div class="victory-rays">✦ ✧ ✦</div><div class="victory-kicker">ETERNAL GHOST TCG</div><div class="victory-crown">👑</div><h2>VICTOIRE !</h2><p id="victorySubtitle" class="victory-subtitle">Le boss est vaincu.</p><div id="victoryRewards" class="victory-rewards"></div><button id="victoryClose" class="primary">Récupérer mes récompenses</button></div></div>
@@ -253,21 +253,43 @@ function buildWorldLevels(zone,index){
 const worldLevels=zones.map((z,i)=>buildWorldLevels(z,i));
 
 let selectedZone=0,selectedTeam=[],battleBusy=false;
+const worldDescriptions=[
+ "Au cœur d’une forêt oubliée, les arbres murmurent les noms de ceux qui s’y sont perdus. Sous les racines noueuses sommeillent des créatures anciennes, et une présence affamée étend peu à peu son règne. Ose franchir le voile… mais prends garde à ce qui t’observe entre les branches.",
+ "Les vestiges d’un royaume disparu émergent d’une terre brisée. Dans ces couloirs effondrés rampent les gardiens d’une civilisation condamnée. Plus profondément, quelque chose d’immense glisse sous les pierres et veille sur les secrets ensevelis.",
+ "Ici, le ciel est éternellement rouge et la terre se consume sous tes pas. Des armées calcinées errent parmi les citadelles en ruine, tandis qu’au-delà des fleuves de braise règne un seigneur forgé par les flammes.",
+ "Aux confins du monde, le froid a figé jusqu’au souvenir de la vie. Des silhouettes rôdent sous les glaciers et des tempêtes effacent les chemins. Au centre de cet enfer blanc attend un gardien dont le souffle peut réduire les intrus au silence.",
+ "Au-delà des royaumes connus s’élève le Trône Éternel. Les sentinelles d’un pouvoir oublié défendent ses marches célestes. Là-haut, au terme d’une ascension que nul n’a achevée, siège le souverain qui prétend régner sur toute éternité."
+];
 function renderZones(){
- let el=$('zones');el.innerHTML='';$('worldLevelSelect').classList.add('hidden');
- zones.forEach((z,i)=>{let d=document.createElement('div');d.className='zone';d.innerHTML='<b></b><p class="muted"></p><p class="muted"></p><button class="primary"></button>';
- d.querySelector('b').textContent=z.name+' · 10 niveaux';
- d.querySelectorAll('p')[0].textContent='10 niveaux · 3 vagues par niveau · Mini-boss au niveau 5 · Boss au niveau 10';
- d.querySelectorAll('p')[1].textContent='Boss : '+z.boss[0]+' · Victoires : '+(wins[i]||0)+' · Progression : '+(worldProgress[i]||0)+'/10';
- d.querySelector('button').textContent='Choisir un niveau';d.querySelector('button').onclick=()=>{selectedZone=i;showForestLevels()};el.appendChild(d)
- })
+ const el=$('zones');el.innerHTML='';$('worldLevelSelect').classList.add('hidden');
+ zones.forEach((z,i)=>{
+  const d=document.createElement('div');d.className='zone world-choice';
+  d.innerHTML='<div class="eyebrow"></div><h3></h3><button class="primary"></button>';
+  d.querySelector('.eyebrow').textContent='MONDE '+(i+1);
+  d.querySelector('h3').textContent=z.name;
+  d.querySelector('button').textContent='Découvrir ce monde →';
+  d.querySelector('button').onclick=()=>{selectedZone=i;showForestLevels()};
+  el.appendChild(d);
+ });
 }
 function showForestLevels(){
  $('zones').classList.add('hidden');$('worldLevelSelect').classList.remove('hidden');
+ $('worldEyebrow').textContent='MONDE '+(selectedZone+1);
+ $('worldName').textContent=zones[selectedZone].name;
+ $('worldDescription').textContent=worldDescriptions[selectedZone];
  const grid=$('forestLevelGrid');grid.innerHTML='';
  const progress=worldProgress[selectedZone]||0,levels=worldLevels[selectedZone];
- $('worldLevelSelect').querySelector('h2').textContent=zones[selectedZone].name+' · 10 niveaux';
- levels.forEach(item=>{const b=document.createElement('button');b.className='level-tile'+(item.miniBoss?' special':'')+(item.boss?' final':'');b.disabled=item.level>progress+1;b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent='NIVEAU '+item.level;b.querySelector('span').textContent=item.boss?'👑 BOSS DU MONDE':item.miniBoss?'☠ MINI-BOSS':'⚔ 3 vagues';if(item.level<=progress)b.querySelector('span').textContent+=' · TERMINÉ';b.onclick=()=>prepareForestLevel(item.level);grid.appendChild(b)})
+ levels.forEach(item=>{
+  const b=document.createElement('button');
+  b.className='level-tile'+(item.miniBoss?' special':'')+(item.boss?' final':'');
+  b.disabled=item.level>progress+1;
+  b.innerHTML='<b></b><span></span>';
+  b.querySelector('b').textContent='NIVEAU '+item.level;
+  b.querySelector('span').textContent=item.boss?'👑 BOSS DU MONDE':item.miniBoss?'☠ MINI-BOSS':'⚔ 3 vagues';
+  if(item.level<=progress)b.querySelector('span').textContent+=' · TERMINÉ';
+  b.onclick=()=>prepareForestLevel(item.level);
+  grid.appendChild(b);
+ });
 }
 $('backToWorlds').onclick=()=>{$('worldLevelSelect').classList.add('hidden');$('zones').classList.remove('hidden')};
 let selectedForestLevel=0;
@@ -297,8 +319,8 @@ async function runForestLevel(){
 }
 function prepareBattle(i){selectedForestLevel=0;if(!cards.length){$('adventurelog').textContent='Ta collection est vide. Ouvre un booster avant de partir au combat.';return}selectedZone=i;selectedTeam=[];$('zones').classList.add('hidden');$('battleArena').classList.add('hidden');$('teamSelect').classList.remove('hidden');renderTeamChoices()}
 function renderTeamChoices(){let el=$('teamCards');el.innerHTML='';cards.forEach((c,i)=>{let d=document.createElement('button');d.className='team-pick'+(selectedTeam.includes(i)?' selected':'');d.innerHTML='<div class="pick-art"></div><h4></h4><small></small><small></small>';d.querySelector('.pick-art').textContent=c.art||'✧';d.querySelector('h4').textContent=c.name;d.querySelectorAll('small')[0].textContent=c.rarity+' · Niv. '+(c.level||1)+' · EXP '+(c.xp||0)+'/'+((c.level||1)<20?xpNeeded(c.level||1):'MAX');d.querySelectorAll('small')[1].textContent='ATQ '+c.atk+' · PV '+c.hp;d.onclick=()=>{if(selectedTeam.includes(i))selectedTeam=selectedTeam.filter(x=>x!==i);else if(selectedTeam.length<3)selectedTeam.push(i);renderTeamChoices()};el.appendChild(d)});$('startBattle').disabled=selectedTeam.length===0;$('startBattle').textContent='Lancer le combat ('+selectedTeam.length+'/3)'}
-$('cancelBattle').onclick=()=>{$('teamSelect').classList.add('hidden');if(selectedZone===0&&selectedForestLevel>0){$('worldLevelSelect').classList.remove('hidden');showForestLevels()}else $('zones').classList.remove('hidden')};
-$('startBattle').onclick=()=>{if(selectedTeam.length){$('teamSelect').classList.add('hidden');if(selectedZone===0&&selectedForestLevel>0)runForestLevel();else runZoneBattle()}};
+$('cancelBattle').onclick=()=>{$('teamSelect').classList.add('hidden');if(selectedForestLevel>0){$('worldLevelSelect').classList.remove('hidden');showForestLevels()}else $('zones').classList.remove('hidden')};
+$('startBattle').onclick=()=>{if(selectedTeam.length){$('teamSelect').classList.add('hidden');if(selectedForestLevel>0)runForestLevel();else runZoneBattle()}};
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 $('soundToggle').onclick=()=>setSoundEnabled(!soundEnabled);$('soundVolume').oninput=e=>{soundVolume=Number(e.target.value)/100;if(!soundVolume)stopBattleMusic();else if(soundEnabled){const arena=$('battleArena');if(arena&&!arena.classList.contains('hidden'))startAmbientMusic(bossMood?'boss':'battle');else{const active=document.querySelector('.page.active');startAmbientMusic(active?active.id:'hub')}}};
 
