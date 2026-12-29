@@ -370,6 +370,12 @@ let fragments=Number(localStorage.getItem('eg_fragments')||500),cards=JSON.parse
 const $=id=>document.getElementById(id);
 // Les cartes de base conservent toujours leur rareté officielle ; on fusionne les anciennes copies incohérentes.
 (function normalizeBaseCardRarities(){const seen=new Set();cards=cards.filter(card=>{const idx=pool.findIndex(p=>p[0]===card.name);if(idx<0)return true;if(seen.has(card.name))return false;seen.add(card.name);card.rarity=poolRarities[idx];return true});localStorage.setItem('eg_cards',JSON.stringify(cards));})();
+/* Une équipe de départ est attribuée aux sauvegardes vierges pour permettre de jouer immédiatement. */
+if(!cards.length){cards=[
+ {name:'Ombra',kind:'Esprit errant',art:'👻',atk:300,hp:450,rarity:'Commune',level:1,xp:0,sourceId:'starter:ombra'},
+ {name:'Rochefort',kind:'Golem de pierre',art:'🪨',atk:350,hp:600,rarity:'Commune',level:1,xp:0,sourceId:'starter:rochefort'},
+ {name:'Flamèche',kind:'Salamandre de feu',art:'🔥',atk:350,hp:400,rarity:'Rare',level:1,xp:0,sourceId:'starter:flameche'}
+ ];localStorage.setItem('eg_cards',JSON.stringify(cards));}
 // Ambiance et effets sonores générés localement avec Web Audio (aucun fichier externe).
 let audioCtx=null,musicNodes=[],musicGains=[],musicTimer=null,soundEnabled=true,soundVolume=.65,bossMood=false;
 function audioReady(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
