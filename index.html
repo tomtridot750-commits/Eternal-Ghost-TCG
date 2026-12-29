@@ -618,7 +618,7 @@
   </div>
  </div>
  <div class="title-bottom"><span>5 ROYAUMES À EXPLORER</span><i></i><span>DES ÂMES À COLLECTIONNER</span><i></i><span>UN DESTIN À ÉCRIRE</span></div>
- <button class="title-music-btn" id="titleMusicToggle" type="button" aria-label="Activer ou couper la musique d'ambiance">♫ <span>Activer la musique</span></button>
+ <button class="title-music-btn" id="titleMusicToggle" type="button" aria-label="Activer ou couper la musique d'ambiance">♫ <span>Lancer la musique</span></button>
 </section>
 <div id="game">
  <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource">✧ <b id="fragments">500</b> fragments</div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="65"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
@@ -828,9 +828,11 @@ $('playBtn').addEventListener('click',()=>{
  window.setTimeout(()=>{title.style.display='none';title.setAttribute('aria-hidden','true');game.classList.remove('entering')},620);
  window.setTimeout(()=>{if(!localStorage.getItem('eg_tutorial_seen'))openGuide()},760);
 });
+let titleMusicGesture=false;
 $('titleMusicToggle').addEventListener('click',()=>{
- if(soundEnabled){setSoundEnabled(false);$('titleMusicToggle').innerHTML='♫ <span>Activer la musique</span>'}
- else{setSoundEnabled(true);audioReady();startAmbientMusic('title');$('titleMusicToggle').innerHTML='♫ <span>Musique activée</span>'}
+ if(!titleMusicGesture){titleMusicGesture=true;soundEnabled=true;$('soundToggle').textContent='♫ Son : activé';audioReady();startAmbientMusic('title');$('titleMusicToggle').innerHTML='♫ <span>Couper la musique</span>';return}
+ setSoundEnabled(!soundEnabled);
+ if(soundEnabled){audioReady();startAmbientMusic('title')}
 });
 try{startAmbientMusic('title')}catch(err){}
 
