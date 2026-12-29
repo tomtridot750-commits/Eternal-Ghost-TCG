@@ -691,6 +691,27 @@
 .player-next-unlock{color:#a99bb9;font-size:9px}
 @media(max-width:680px){.topbar{flex-wrap:wrap;gap:8px}.player-progress{order:3;flex:1 1 100%;max-width:none}.sound-bar{margin-left:auto}}
 
+
+/* Tableau de bord du sanctuaire */
+.hub-dashboard{margin:34px 0 12px;padding:clamp(18px,3vw,28px);border:1px solid #b89a6240;border-radius:20px;background:linear-gradient(145deg,#171522f2,#0e101c);box-shadow:0 18px 45px #0005;position:relative;overflow:hidden}
+.hub-dashboard:before{content:"";position:absolute;width:300px;height:300px;right:-130px;top:-190px;border-radius:50%;border:1px solid #d5bd7530;box-shadow:0 0 0 22px #d5bd7508,0 0 0 46px #d5bd7506;pointer-events:none}
+.hub-dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative}
+.hub-dashboard-heading h2{margin:4px 0;font-family:var(--display-font,Georgia,serif);font-size:clamp(21px,3vw,28px);color:#f0dfb8}
+.hub-dashboard-heading p{margin:0;color:#a9a2b7;font-size:13px}
+.dashboard-seal{font-size:34px;color:#c9aa70;text-shadow:0 0 22px #d9b76a88}
+.hub-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.hub-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff08}
+.hub-stat-icon{font-size:24px}.hub-stat b,.hub-stat small{display:block}.hub-stat b{color:#f1e4c9;font-size:14px}.hub-stat small{color:#aaa2b7;font-size:11px;margin-top:3px}
+.hub-dashboard-lower{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.hub-daily-preview,.hub-sanctuary-note{padding:15px;border-radius:14px;border:1px solid #ffffff12;background:#090a13a8}
+.hub-subheading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e8d8b8;font-weight:800;font-size:13px;margin-bottom:12px}
+.hub-text-link{border:0;background:none;color:#cbb17c;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
+.hub-mission-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:10px 0;color:#d7d0df;font-size:11px}
+.hub-mission-row small{color:#aaa2b7}.hub-mission-track{grid-column:1/-1;height:5px;border-radius:9px;background:#ffffff14;overflow:hidden}.hub-mission-track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7764b9,#d6b77c)}
+.hub-sanctuary-note{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#25203688,#121522)}
+.hub-sanctuary-note .note-icon{font-size:26px}.hub-sanctuary-note b{color:#ead9b4;font-family:Georgia,serif;font-size:14px}.hub-sanctuary-note p{font-size:12px;line-height:1.6;color:#aaa2b7;margin:7px 0 12px}
+@media(max-width:680px){.hub-stats{gap:7px}.hub-stat{padding:10px 7px;gap:7px;flex-direction:column;align-items:flex-start}.hub-stat b{font-size:12px}.hub-stat small{font-size:10px}.hub-dashboard-lower{grid-template-columns:1fr}.hub-dashboard{margin-top:24px}}
+
 </style>
 </head>
 <body>
@@ -726,7 +747,20 @@
     <button class="hub-card" data-page="boosters"><div class="hub-art art-pack">✦🎴</div><div class="hub-copy"><h3>Ouvrir des cartes</h3><p>Ouvre un booster et découvre les créatures qui rejoindront ta collection.</p></div><span class="arrow">↗</span></button>
     <button class="hub-card" data-page="collection"><div class="hub-art art-book">🎴</div><div class="hub-copy"><h3>Mes cartes</h3><p>Retrouve tes cartes, améliore-les et prépare ton équipe.</p></div><span class="arrow">↗</span></button><button class="hub-card" data-page="encyclopedia"><div class="hub-art art-book">📚</div><div class="hub-copy"><h3>Encyclopédie</h3><p>Découvre toutes les cartes du jeu et celles qu'il te reste à obtenir.</p></div><span class="arrow">↗</span></button>
     <button class="hub-card" data-page="dungeons"><div class="hub-art art-gate">🏰</div><div class="hub-copy"><h3>Donjons</h3><p>Affronte les Golems, surmonte dix niveaux et récupère des pièces spectrales et des fragments de boss.</p></div><span class="arrow">↗</span></button><button class="hub-card" data-page="adventure"><div class="hub-art art-gate">🗝️</div><div class="hub-copy"><h3>Aventure</h3><p>Traverse les royaumes, affronte les créatures et défie les boss.</p></div><span class="arrow">↗</span></button><button class="hub-card" data-page="crafting"><div class="hub-art art-book">⚒️</div><div class="hub-copy"><h3>Atelier de fabrication</h3><p>Transforme ton butin en fragments et forge les cartes des boss.</p></div><span class="arrow">↗</span></button><button class="hub-card" data-page="market"><div class="hub-art art-pack">🛒</div><div class="hub-copy"><h3>Marché spectral</h3><p>Achète des cartes, fragments et objets avec tes pièces spectrales.</p></div><span class="arrow">↗</span></button><button class="hub-card" data-page="daily"><div class="hub-art art-gate">🌙</div><div class="hub-copy"><h3>Mission</h3><p>Accomplis tes missions et récupère tes récompenses quotidiennes.</p></div><span class="arrow">↗</span></button>
-   </div><div class="footer-note">ETERNAL GHOST TCG · LE VOYAGE NE FAIT QUE COMMENCER</div>
+   </div>
+   <section class="hub-dashboard" aria-label="Registre du voyageur">
+    <div class="hub-dashboard-heading"><div><div class="eyebrow">Le registre du sanctuaire</div><h2>Ton voyage jusqu’ici</h2><p>Retrouve tes progrès et les objectifs qui t’attendent.</p></div><span class="dashboard-seal">✦</span></div>
+    <div class="hub-stats">
+     <article class="hub-stat"><span class="hub-stat-icon">⭐</span><div><b id="hubPlayerLevel">Niveau 1</b><small id="hubPlayerXp">0 / 200 XP</small></div></article>
+     <article class="hub-stat"><span class="hub-stat-icon">🎴</span><div><b id="hubCardTotal">0 cartes</b><small>Dans ta collection</small></div></article>
+     <article class="hub-stat"><span class="hub-stat-icon">⚔️</span><div><b id="hubWinTotal">0 victoire</b><small>Combats remportés</small></div></article>
+    </div>
+    <div class="hub-dashboard-lower">
+     <div class="hub-daily-preview"><div class="hub-subheading"><span>🌙 Tes missions du jour</span><button type="button" class="hub-text-link" data-page="daily">Voir les missions ↗</button></div><div id="hubMissionPreview"></div></div>
+     <div class="hub-sanctuary-note"><span class="note-icon">🕯️</span><div><b>Une nouvelle légende s’écrit…</b><p>Chaque combat, chaque découverte et chaque mission te rapproche des prochains paliers du voyageur.</p><button type="button" class="small-btn" data-page="adventure">Reprendre l’aventure</button></div></div>
+    </div>
+   </section>
+   <div class="footer-note">ETERNAL GHOST TCG · LE VOYAGE NE FAIT QUE COMMENCER</div>
   </section>
   <section id="boosters" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le hasard choisira</div><h2>Chambre des boosters</h2><p class="muted">Chaque ouverture révèle cinq cartes. Le tirage apparaît ici et les cartes sont ajoutées à ta collection.</p><div id="boosterCatalog" class="booster-catalog">
    <article class="booster-option booster-classic"><div class="booster-visual"><span class="booster-glow"></span><span class="booster-symbol">🎴</span><span class="booster-seal">✦</span></div><div class="booster-info"><span class="rarity">Entrée dans la collection</span><h3>Booster spectral</h3><p class="booster-cost">100 <small>fragments</small></p><div class="booster-details"><b>5 cartes</b><span>Communes 65 % · Rares 25 %</span><span>Épiques 8,5 % · Légendaires 1,4 %</span><span>Mythiques 0,1 %</span></div><button class="primary" onclick="openPack('Spectral',100,[65,25,8.5,1.4,.1])">✦ Ouvrir le booster</button></div></article>
@@ -912,12 +946,12 @@ function awardPlayerXP(amount,reason=''){
  amount=Math.max(0,Math.floor(Number(amount)||0));if(!amount)return 0;
  playerProgress.xp+=amount;let levels=0;
  while(playerProgress.xp>=playerXpRequired(playerProgress.level)){playerProgress.xp-=playerXpRequired(playerProgress.level);playerProgress.level++;levels++}
- localStorage.setItem('eg_player_progress',JSON.stringify(playerProgress));renderPlayerProgress();
+ localStorage.setItem('eg_player_progress',JSON.stringify(playerProgress));renderPlayerProgress();if($('hubMissionPreview'))renderHubDashboard();
  const status=$('soundStatus');if(status)status.textContent='+'+amount+' XP joueur'+(levels?' · Niveau '+playerProgress.level+' atteint !':'');
  return levels;
 }
 
-function save(){localStorage.setItem('eg_coins',spectralCoins);localStorage.setItem('eg_fragments',fragments);localStorage.setItem('eg_cards',JSON.stringify(cards));localStorage.setItem('eg_wins',JSON.stringify(wins));localStorage.setItem('eg_loot',JSON.stringify(loot));localStorage.setItem('eg_boss_shards',JSON.stringify(bossShards));localStorage.setItem('eg_crafted_bosses',JSON.stringify(craftedBosses));$('fragments').textContent=fragments}
+function save(){if($('hubMissionPreview'))renderHubDashboard();localStorage.setItem('eg_coins',spectralCoins);localStorage.setItem('eg_fragments',fragments);localStorage.setItem('eg_cards',JSON.stringify(cards));localStorage.setItem('eg_wins',JSON.stringify(wins));localStorage.setItem('eg_loot',JSON.stringify(loot));localStorage.setItem('eg_boss_shards',JSON.stringify(bossShards));localStorage.setItem('eg_crafted_bosses',JSON.stringify(craftedBosses));$('fragments').textContent=fragments}
 
 let spectralCoins=Number(localStorage.getItem('eg_coins')||0);
 const parisDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -929,6 +963,15 @@ const missionDefs=[{id:'wins',name:'Remporter 2 combats',desc:'Gagne deux combat
 function marketOfferIndex(slot){let seed=Number(parisDay().replaceAll('-',''))+slot*37;return (seed*9301+49297)%pool.length}
 function marketBuy(type,price,idx){if(spectralCoins<price){uiSfx('open');$('marketLog').textContent='Tu ne possèdes pas assez de pièces spectrales.';return}spectralCoins-=price;if(type==='card'){const p=pool[idx];cards.push({name:p[0],kind:p[1],art:p[2],atk:p[3],hp:p[4],rarity:poolRarities[idx],level:1,xp:0,sourceId:'market:'+p[0]})}else if(type==='fragments')fragments+=25;else if(type==='essence')loot.essence=(loot.essence||0)+1;else if(type==='catalyst')loot.catalyst=(loot.catalyst||0)+1;else if(type==='pack'){const ix=Math.floor(Math.random()*pool.length),p=pool[ix];cards.push({name:p[0],kind:p[1],art:p[2],atk:p[3],hp:p[4],rarity:poolRarities[ix],level:1,xp:0})}save();saveDaily();renderMarket();uiSfx('buy');$('marketLog').textContent='Achat effectué : ton objet a été ajouté à ton inventaire.'}
 function renderMarket(){daily=dailyData();$('marketBalance').textContent='🪙 '+spectralCoins+' pièces spectrales · renouvellement à minuit (heure de Paris)';const offers=$('marketDaily');offers.innerHTML='';for(let i=0;i<3;i++){const ix=marketOfferIndex(i),p=pool[ix],price=500+rarity.indexOf(poolRarities[ix])*350,d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art"></div><span class="rarity"></span><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('.card-art').textContent=p[2];d.querySelector('.rarity').textContent=poolRarities[ix];d.querySelector('h3').textContent=p[0];d.querySelector('p').textContent=p[1]+' · '+price+' pièces';d.querySelector('button').onclick=()=>marketBuy('card',price,ix);offers.appendChild(d)}const items=[['fragments','25 fragments classiques','🧩',180],['essence','1 essence spectrale','✨',220],['catalyst','1 catalyseur d’amélioration','🔷',450],['pack','Carte aléatoire du marché','🎴',350]];$('marketItems').innerHTML='';items.forEach(([type,name,art,price])=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art">'+art+'</div><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('h3').textContent=name;d.querySelector('p').textContent=price+' pièces spectrales';d.querySelector('button').onclick=()=>marketBuy(type,price);$('marketItems').appendChild(d)})}
+
+function renderHubDashboard(){
+ const level=playerProgress.level,need=playerXpRequired(level),winsTotal=Object.values(wins||{}).reduce((a,v)=>a+(Number(v)||0),0);
+ $('hubPlayerLevel').textContent='Niveau '+level;$('hubPlayerXp').textContent=(playerProgress.xp||0)+' / '+need+' XP';
+ $('hubCardTotal').textContent=cards.length+' carte'+(cards.length>1?'s':'');$('hubWinTotal').textContent=winsTotal+' victoire'+(winsTotal>1?'s':'');
+ const root=$('hubMissionPreview');if(!root)return;daily=dailyData();root.innerHTML='';
+ missionDefs.slice(0,3).forEach(m=>{const n=Math.min(m.goal,Number(daily.counts[m.id])||0),done=n>=m.goal,claimed=daily.claimed.includes(m.id),row=document.createElement('div');row.className='hub-mission-row';const name=document.createElement('span');name.textContent=m.name;const state=document.createElement('small');state.textContent=claimed?'Récupérée':done?'Terminée':n+'/'+m.goal;const track=document.createElement('div');track.className='hub-mission-track';const fill=document.createElement('span');fill.style.width=(n/m.goal*100)+'%';track.appendChild(fill);row.append(name,state,track);root.appendChild(row)});
+}
+
 function renderDaily(){daily=dailyData();const root=$('dailyMissions');root.innerHTML='';missionDefs.forEach(m=>{const count=Math.min(m.goal,daily.counts[m.id]||0),done=count>=m.goal,claimed=daily.claimed.includes(m.id),d=document.createElement('article');d.className='card';d.innerHTML='<h3></h3><p></p><div class="hp-track"><div class="hp-fill"></div></div><p class="muted"></p><button class="small-btn"></button>';d.querySelector('h3').textContent=m.name;d.querySelector('p').textContent=m.desc;d.querySelector('.hp-fill').style.width=(count/m.goal*100)+'%';d.querySelector('.muted').textContent=count+'/'+m.goal+' · Récompense : '+m.reward+' fragments classiques';const b=d.querySelector('button');b.textContent=claimed?'Récompense récupérée':done?'Récupérer la récompense':'En cours';b.disabled=!done||claimed;b.onclick=()=>{if(!done||claimed)return;daily.claimed.push(m.id);fragments+=m.reward;awardPlayerXP(15,'mission');uiSfx('claim');save();saveDaily();renderDaily();$('dailyLog').textContent='Récompense récupérée : '+m.reward+' fragments classiques'};root.appendChild(d)})}
 
 const pageHeroConfig={
@@ -953,7 +996,7 @@ function ensurePageHero(id){
  copy.append(kicker,title,desc);hero.append(icon,copy,mark);
  const back=pageEl.querySelector('.back');pageEl.insertBefore(hero,back||pageEl.firstChild);
 }
-function page(id){daily=dailyData();ensurePageHero(id);document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#sanctuaryNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
+function page(id){daily=dailyData();ensurePageHero(id);document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#sanctuaryNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='hub')renderHubDashboard();if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
 const guideSteps=[
 {title:'Bienvenue, voyageur.',text:'Je suis le Gardien du Sanctuaire. Je vais te montrer comment collectionner des cartes, renforcer ton équipe et explorer les royaumes d’Eternal Ghost TCG.'},
 {title:'Les boosters',text:'Dans Ouvrir des cartes, dépense tes fragments pour ouvrir un booster. Chaque booster révèle cinq cartes. Les différents boosters offrent des chances différentes d’obtenir les cartes les plus rares.'},
