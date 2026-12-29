@@ -445,6 +445,18 @@
  .encyclopedia-card h4{font-size:13px}
 }
 
+
+/* Guide interactif de première visite */
+.guide-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,5,12,.84);backdrop-filter:blur(9px)}
+.guide-overlay.show{display:flex;animation:victoryFade .35s ease both}
+.guide-panel{width:min(100%,520px);padding:clamp(22px,5vw,36px);border:1px solid #b99a65aa;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#45315e 0,#211a30 48%,#100e19 100%);box-shadow:0 24px 90px #000b,inset 0 1px #ffffff20}
+.guide-topline{display:flex;justify-content:space-between;gap:12px;color:#d9c18e;font-size:10px;letter-spacing:.13em;font-weight:800}
+.guide-character{width:104px;height:104px;margin:22px auto 12px;display:grid;place-items:center;border-radius:50%;font-size:58px;background:radial-gradient(circle,#8d70a5,#332344 68%,#171321);border:2px solid #d5b875;box-shadow:0 0 35px #b58bdf44}
+.guide-kicker{font-size:10px;letter-spacing:.2em;color:#c5a6e5;font-weight:800}.guide-panel h2{font:700 clamp(25px,5vw,34px) Georgia,serif;color:#f5dfb0;margin:12px 0}
+.guide-panel p{min-height:84px;color:#e0d8e9;line-height:1.75;font-size:15px;margin:0 auto 18px;max-width:420px}
+.guide-progress{height:5px;border-radius:8px;background:#ffffff18;overflow:hidden;margin:12px 0 22px}.guide-progress span{display:block;width:11.11%;height:100%;background:linear-gradient(90deg,#9a75c5,#e6c77e);transition:width .25s ease}
+.guide-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.guide-actions .primary{min-width:145px}
+@media(max-width:480px){.guide-panel{padding:22px 18px}.guide-character{width:88px;height:88px;font-size:49px}.guide-panel p{min-height:100px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -462,7 +474,7 @@
  <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource">✧ <b id="fragments">500</b> fragments</div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="65"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
  <main class="layout">
   <section id="hub" class="page active">
-   <div class="welcome"><div class="eyebrow">Le voile est levé</div><h2>Bienvenue, collectionneur.</h2><p>Les royaumes murmurent ton nom. Prépare tes cartes, rassemble tes fragments et avance dans les terres oubliées.</p></div>
+   <div class="welcome"><div class="eyebrow">Le voile est levé</div><h2>Bienvenue, collectionneur.</h2><p>Les royaumes murmurent ton nom. Prépare tes cartes, rassemble tes fragments et avance dans les terres oubliées.</p><button id="replayGuide" class="small-btn" type="button" style="margin-top:14px">✦ Revoir le guide</button></div>
    <div class="section-label">Choisis ton chemin</div>
    <div class="hub-grid">
     <button class="hub-card" data-page="boosters"><div class="hub-art art-pack">✦🎴</div><div class="hub-copy"><h3>Ouvrir des cartes</h3><p>Ouvre un booster et découvre les créatures qui rejoindront ta collection.</p></div><span class="arrow">↗</span></button>
@@ -508,7 +520,7 @@
  </main>
 </div>
 <div id="victoryOverlay" class="victory-overlay" aria-hidden="true"><div class="victory-panel"><div class="victory-rays">✦ ✧ ✦</div><div class="victory-kicker">ETERNAL GHOST TCG</div><div class="victory-crown">👑</div><h2>VICTOIRE !</h2><p id="victorySubtitle" class="victory-subtitle">Le boss est vaincu.</p><div id="victoryRewards" class="victory-rewards"></div><button id="victoryClose" class="primary">Récupérer mes récompenses</button></div></div>
-<div id="defeatOverlay" class="victory-overlay defeat-overlay" aria-hidden="true"><div class="victory-panel defeat-panel"><div class="defeat-rift">☠</div><div class="victory-kicker">ETERNAL GHOST TCG</div><h2>DÉFAITE</h2><p class="victory-subtitle">Ton équipe a été vaincue… Relève-toi et retente le niveau.</p><div class="defeat-caption">TES CARTES ONT BESOIN DE TOI</div></div></div>
+<div id="defeatOverlay" class="victory-overlay defeat-overlay" aria-hidden="true"><div class="victory-panel defeat-panel"><div class="defeat-rift">☠</div><div class="victory-kicker">ETERNAL GHOST TCG</div><h2>DÉFAITE</h2><p class="victory-subtitle">Ton équipe a été vaincue… Relève-toi et retente le niveau.</p><div class="defeat-caption">TES CARTES ONT BESOIN DE TOI</div></div></div><div id="guideOverlay" class="guide-overlay" aria-hidden="true"><section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-topline"><span>ETERNAL GHOST TCG</span><span id="guideStep">ÉTAPE 1 / 9</span></div><div class="guide-character" aria-hidden="true">🧙‍♂️</div><div class="guide-kicker">LE GARDIEN DU SANCTUAIRE</div><h2 id="guideTitle">Bienvenue, voyageur.</h2><p id="guideText">Je serai ton guide dans les royaumes oubliés.</p><div class="guide-progress"><span id="guideProgress"></span></div><div class="guide-actions"><button id="guideSkip" class="small-btn" type="button">Passer le tutoriel</button><button id="guideNext" class="primary" type="button">Suivant →</button></div></section></div>
 <div id="packReveal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Révélation des cartes"><div class="reveal-inner" id="revealSingle"><div class="reveal-kicker">ETERNAL GHOST TCG · RÉVÉLATION</div><h2 class="reveal-heading" id="revealTitle">Le booster s'ouvre…</h2><div class="reveal-progress" id="revealProgress">Carte 1 / 5</div><div class="reel-card" id="reelCard"></div><div class="reveal-actions"><button class="reveal-next" id="revealNext">Carte suivante</button><button class="reveal-skip" id="revealSkip">Passer à la dernière</button></div></div><div class="reveal-summary" id="revealSummary"><div class="reveal-kicker">RÉCAPITULATIF DU BOOSTER</div><h2 class="reveal-heading" id="revealSummaryHeading">Tes cinq cartes</h2><div class="reveal-progress">Voici toutes les cartes obtenues ensemble.</div><div class="reveal-summary-grid" id="revealSummaryGrid"></div><button class="reveal-next" id="revealCloseAll">Terminer</button></div></div>
 <script>
 const rarity=['Commune','Rare','Épique','Légendaire','Mythique'],cost={Commune:50,Rare:100,Épique:150,Légendaire:200,Mythique:300};
@@ -622,6 +634,24 @@ function renderMarket(){daily=dailyData();$('marketBalance').textContent='🪙 '
 function renderDaily(){daily=dailyData();const root=$('dailyMissions');root.innerHTML='';missionDefs.forEach(m=>{const count=Math.min(m.goal,daily.counts[m.id]||0),done=count>=m.goal,claimed=daily.claimed.includes(m.id),d=document.createElement('article');d.className='card';d.innerHTML='<h3></h3><p></p><div class="hp-track"><div class="hp-fill"></div></div><p class="muted"></p><button class="small-btn"></button>';d.querySelector('h3').textContent=m.name;d.querySelector('p').textContent=m.desc;d.querySelector('.hp-fill').style.width=(count/m.goal*100)+'%';d.querySelector('.muted').textContent=count+'/'+m.goal+' · Récompense : '+m.reward+' fragments classiques';const b=d.querySelector('button');b.textContent=claimed?'Récompense récupérée':done?'Récupérer la récompense':'En cours';b.disabled=!done||claimed;b.onclick=()=>{if(!done||claimed)return;daily.claimed.push(m.id);fragments+=m.reward;uiSfx('claim');save();saveDaily();renderDaily();$('dailyLog').textContent='Récompense récupérée : '+m.reward+' fragments classiques'};root.appendChild(d)})}
 
 function page(id){daily=dailyData();document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
+const guideSteps=[
+{title:'Bienvenue, voyageur.',text:'Je suis le Gardien du Sanctuaire. Je vais te montrer comment collectionner des cartes, renforcer ton équipe et explorer les royaumes d’Eternal Ghost TCG.'},
+{title:'Les boosters',text:'Dans Ouvrir des cartes, dépense tes fragments pour ouvrir un booster. Chaque booster révèle cinq cartes. Les différents boosters offrent des chances différentes d’obtenir les cartes les plus rares.'},
+{title:'Ta collection',text:'Dans Mes cartes, retrouve les cartes que tu possèdes. Tu peux consulter leurs statistiques, les améliorer et choisir celles qui combattront à tes côtés.'},
+{title:'L’encyclopédie',text:'L’Encyclopédie rassemble les cartes connues du jeu. Consulte les personnages et les créatures déjà découverts, et repère ceux qu’il te reste à obtenir.'},
+{title:'L’aventure',text:'Dans Aventure, traverse les cinq royaumes de l’histoire. Choisis un niveau, compose une équipe de trois combattants au maximum et affronte les vagues d’ennemis puis les boss.'},
+{title:'Les donjons',text:'Les Donjons sont un défi indépendant de l’histoire. Progresse à travers leurs niveaux, retente les combats pour obtenir des récompenses et rassemble les fragments propres aux boss.'},
+{title:'Les missions',text:'Dans Mission, accomplis les objectifs proposés, comme gagner des combats, ouvrir des boosters ou améliorer une carte. Pense à récupérer tes récompenses une fois les objectifs remplis.'},
+{title:'L’atelier de fabrication',text:'À l’Atelier, utilise les matériaux récoltés pendant tes victoires pour fabriquer des ressources et reconstituer certaines cartes de boss.'},
+{title:'Le marché spectral',text:'Au Marché spectral, dépense tes pièces spectrales pour acheter les offres disponibles. Tu peux maintenant partir à l’aventure : les royaumes t’attendent !'}
+];
+let guideIndex=0;
+function renderGuide(){const step=guideSteps[guideIndex];$('guideTitle').textContent=step.title;$('guideText').textContent=step.text;$('guideStep').textContent='ÉTAPE '+(guideIndex+1)+' / '+guideSteps.length;$('guideProgress').style.width=((guideIndex+1)/guideSteps.length*100)+'%';$('guideNext').textContent=guideIndex===guideSteps.length-1?'Terminer ✦':'Suivant →'}
+function openGuide(){guideIndex=0;renderGuide();$('guideOverlay').classList.add('show');$('guideOverlay').setAttribute('aria-hidden','false')}
+function closeGuide(){$('guideOverlay').classList.remove('show');$('guideOverlay').setAttribute('aria-hidden','true');localStorage.setItem('eg_tutorial_seen','1')}
+$('guideNext').addEventListener('click',()=>{if(guideIndex<guideSteps.length-1){guideIndex++;renderGuide()}else closeGuide()});
+$('guideSkip').addEventListener('click',closeGuide);
+$('replayGuide').addEventListener('click',openGuide);
 let titleEntryPending=false;
 $('playBtn').addEventListener('click',()=>{
  if(titleEntryPending)return;
@@ -635,6 +665,7 @@ $('playBtn').addEventListener('click',()=>{
  try{page('hub')}catch(err){document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id==='hub'));}
  try{audioReady();startAmbientMusic('hub')}catch(err){}
  window.setTimeout(()=>{title.style.display='none';title.setAttribute('aria-hidden','true');game.classList.remove('entering')},620);
+ window.setTimeout(()=>{if(!localStorage.getItem('eg_tutorial_seen'))openGuide()},760);
 });
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 function roll(p){let n=Math.random()*100,s=0;for(let i=0;i<p.length;i++){s+=p[i];if(n<s)return rarity[i]}return 'Commune'}
