@@ -521,18 +521,59 @@
 .booster-info .primary{width:100%;min-height:45px;margin-top:3px;box-shadow:0 5px 16px #0004}
 @media(max-width:700px){.booster-catalog{grid-template-columns:1fr;gap:13px}.booster-option{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:0}.booster-visual{height:100%;min-height:205px}.booster-visual:before{width:100px;height:100px}.booster-visual:after{width:72px;height:72px}.booster-symbol{font-size:55px}.booster-seal{right:calc(50% - 37px);bottom:35px;font-size:17px}.booster-info{padding:13px}.booster-info h3{font-size:17px}.booster-cost{font-size:21px;margin-bottom:8px!important}.booster-details{font-size:9px;padding:8px 0 10px;gap:4px}.booster-details b{font-size:11px}.booster-info .primary{font-size:11px;padding:10px 7px;min-height:40px}}
 @media(max-width:370px){.booster-option{grid-template-columns:92px minmax(0,1fr)}.booster-visual{min-height:220px}.booster-info{padding:10px}.booster-info h3{font-size:15px}}
+
+/* Écran titre cinématique */
+.title-screen{min-height:100svh;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#38264f 0%,#1b1730 33%,#0b0b16 72%,#07070e 100%);padding:70px 20px 82px}
+.title-screen:before{inset:-25%;background:radial-gradient(ellipse at 50% 48%,#b59aff18,transparent 30%),radial-gradient(ellipse at 16% 78%,#b98a4a16,transparent 25%),radial-gradient(ellipse at 84% 20%,#8170c51b,transparent 25%);animation:drift 18s ease-in-out infinite alternate}
+.title-screen:after{inset:0;background:linear-gradient(90deg,#05050c99,transparent 28%,transparent 72%,#05050c99),radial-gradient(ellipse at 50% 100%,#e0b96a18,transparent 48%);animation:none}
+.title-mist{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(165deg,transparent 0 90px,#c3b0ff05 92px,transparent 110px);animation:mistShift 24s linear infinite}
+.title-content{width:min(760px,100%);padding:12px 0 20px}
+.title-kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:#c5b4e8;font-size:10px;font-weight:800;letter-spacing:.34em}
+.title-kicker span{width:34px;height:1px;background:linear-gradient(90deg,transparent,#d8bb7c)}
+.title-kicker span:last-child{transform:rotate(180deg)}
+.sigil-wrap{width:clamp(112px,17vw,160px);height:clamp(112px,17vw,160px);margin:24px auto 10px;display:grid;place-items:center;position:relative}
+.sigil-halo{position:absolute;inset:8px;border:1px solid #d5b87966;border-radius:50%;box-shadow:0 0 35px #a88bff28,inset 0 0 28px #a88bff15;animation:haloPulse 5s ease-in-out infinite}
+.sigil-halo:before,.sigil-halo:after{content:"";position:absolute;inset:12px;border:1px dashed #c5a9ed55;border-radius:50%;transform:rotate(25deg)}
+.sigil-halo:after{inset:-7px;border-color:#d6b66c35;border-style:solid;clip-path:polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0 50%,42% 38%)}
+.title-screen .sigil{font-size:clamp(58px,9vw,88px);margin:0;color:#ead8ae;filter:drop-shadow(0 0 22px #b69affaa);animation:float 4.5s ease-in-out infinite}
+.sigil-rune{position:absolute;right:3px;bottom:15px;color:#e8c77e;font-size:20px;text-shadow:0 0 14px #e8c77e;animation:runeTurn 12s linear infinite}
+.game-title{font-size:clamp(38px,7.8vw,78px);letter-spacing:.1em;margin:12px 0 0;text-shadow:0 5px 35px #b18cff55,0 1px #fff5}
+.game-title span{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:10px;letter-spacing:.52em;color:#d0bb92;margin-top:16px}
+.tagline{margin:22px 0 12px;color:#e2d4bd;font-size:clamp(16px,2.4vw,21px)}
+.title-intro{max-width:530px;margin:0 auto 28px;color:#b9b2c9;font-size:14px;line-height:1.75}
+.play-btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:min(360px,92vw);padding:17px 25px;border-radius:7px;letter-spacing:.12em;font-size:12px;background:linear-gradient(110deg,#f0d99c,#b58a51 48%,#e9c77e);box-shadow:0 0 0 1px #f6dfaa,0 0 0 6px #e9c77e12,0 14px 42px #d2a45a38;animation:buttonBreathe 3.8s ease-in-out infinite}
+.play-btn:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 0 0 1px #fff0c8,0 0 0 7px #e9c77e19,0 18px 48px #e0b76b70}
+.play-icon{font-size:12px}.play-arrow{font-size:17px;margin-left:4px}
+.hint{font-size:9px;letter-spacing:.2em;color:#aaa1bb;margin-top:25px}.hint i{font-style:normal;color:#d5b879;padding:0 6px}
+.title-orbit{position:absolute;z-index:-1;left:50%;top:48%;width:min(76vw,720px);aspect-ratio:1;border:1px solid #c6a9ed14;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.orbit-one{animation:orbitSpin 65s linear infinite}.orbit-two{width:min(91vw,860px);border-style:dashed;border-color:#d8b97713;animation:orbitSpin 90s linear infinite reverse}
+.title-ruins{position:absolute;z-index:-1;bottom:4%;font-size:clamp(130px,28vw,330px);line-height:1;color:#171625;text-shadow:0 0 35px #000;opacity:.75;filter:drop-shadow(0 0 20px #000)}
+.ruins-left{left:-3%;transform:scaleX(.8)}.ruins-right{right:-3%;transform:scaleX(-.8) rotate(-5deg);color:#211b2c}
+.floating-relic{position:absolute;color:#d8bd83;text-shadow:0 0 18px #b69aff;opacity:.55;font-size:clamp(24px,4vw,42px);animation:relicFloat 7s ease-in-out infinite}
+.relic-left{left:16%;top:27%}.relic-right{right:16%;top:64%;animation-delay:-3.5s}
+.title-bottom{position:absolute;bottom:25px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;color:#8f879f;font-size:9px;letter-spacing:.2em}
+.title-bottom i{width:4px;height:4px;background:#d6b66c;transform:rotate(45deg);box-shadow:0 0 8px #d6b66c}
+@keyframes haloPulse{50%{transform:scale(1.045);opacity:.7}}@keyframes runeTurn{to{transform:rotate(360deg)}}@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes relicFloat{50%{transform:translateY(-18px) rotate(12deg);opacity:.9}}@keyframes buttonBreathe{50%{box-shadow:0 0 0 1px #f6dfaa,0 0 0 9px #e9c77e08,0 14px 48px #d2a45a58}}@keyframes mistShift{to{transform:translateY(-45px)}} 
+@media(max-width:600px){.title-screen{padding:55px 18px 88px}.title-content{padding:8px 0}.title-kicker{font-size:8px;letter-spacing:.22em}.sigil-wrap{margin:24px auto 12px}.game-title{font-size:clamp(34px,10vw,54px);letter-spacing:.07em}.game-title span{font-size:9px;letter-spacing:.38em}.title-intro{font-size:12px;max-width:340px;padding:0 7px;margin-bottom:24px}.play-btn{min-width:min(340px,94vw);padding:17px 12px;font-size:10px;letter-spacing:.1em}.title-bottom{bottom:18px;gap:8px;font-size:7px;letter-spacing:.1em}.title-ruins{bottom:10%;font-size:190px}.relic-left{left:7%;top:21%}.relic-right{right:7%;top:70%}.hint{font-size:8px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.title-screen *,.title-screen:before,.title-screen:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <section class="screen title-screen" id="titleScreen">
- <div class="stars"></div><div class="title-content">
-  <div class="eyebrow">Un jeu de cartes · Un monde oublié</div>
-  <div class="sigil">☠</div>
-  <h1 class="game-title">ETERNAL GHOST<span>TCG</span></h1>
+ <div class="stars" aria-hidden="true"></div>
+ <div class="title-mist" aria-hidden="true"></div><div class="title-orbit orbit-one" aria-hidden="true"></div><div class="title-orbit orbit-two" aria-hidden="true"></div>
+ <div class="title-ruins ruins-left" aria-hidden="true">♜</div><div class="title-ruins ruins-right" aria-hidden="true">♜</div>
+ <div class="floating-relic relic-left" aria-hidden="true">✧</div><div class="floating-relic relic-right" aria-hidden="true">♢</div>
+ <div class="title-content">
+  <div class="title-kicker"><span></span> UN UNIVERS DARK FANTASY <span></span></div>
+  <div class="sigil-wrap"><div class="sigil-halo"></div><div class="sigil">☠</div><div class="sigil-rune">✦</div></div>
+  <h1 class="game-title">ETERNAL GHOST<span>TRADING CARD GAME</span></h1>
   <p class="tagline">« Les ombres se souviennent de toi. »</p>
-  <button class="play-btn" id="playBtn">▶ &nbsp; JOUER</button>
-  <div class="hint">COLLECTE · ÉVOLUE · AFFRONTE LES TÉNÈBRES</div>
+  <p class="title-intro">Le voile entre les mondes s'efface. Collectionne des âmes oubliées, forge ton équipe et défie les créatures des royaumes perdus.</p>
+  <button class="play-btn" id="playBtn"><span class="play-icon">▶</span> ENTRER DANS LE SANCTUAIRE <span class="play-arrow">↗</span></button>
+  <div class="hint">COLLECTE <i>✦</i> ÉVOLUE <i>✦</i> AFFRONTE LES TÉNÈBRES</div>
  </div>
+ <div class="title-bottom" aria-hidden="true"><span>5 ROYAUMES À EXPLORER</span><i></i><span>DES ÂMES À COLLECTIONNER</span><i></i><span>UN DESTIN À ÉCRIRE</span></div>
 </section>
 <div id="game">
  <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource">✧ <b id="fragments">500</b> fragments</div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="65"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
