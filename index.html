@@ -1000,11 +1000,23 @@ function renderPlayerProgress(){
  const next=[5,10,15,20,25,30,35,40,45,50].find(n=>n>playerProgress.level);
  el.querySelector('.player-next-unlock').textContent=next?'Prochain palier : niveau '+next+' · '+milestoneRarity(next):'Tous les paliers jusqu’au niveau 50 atteints';
 }
+function showLevelUpSupplies(level,reward){
+ let toast=$('milestoneRewardToast');if(!toast){toast=document.createElement('div');toast.id='milestoneRewardToast';toast.className='milestone-reward-toast';document.body.appendChild(toast)}
+ toast.innerHTML='';const heading=document.createElement('strong');heading.textContent='✦ NIVEAU '+level+' ATTEINT · RÉCOMPENSES';const detail=document.createElement('span');detail.textContent=reward.parts.join(' · ');const close=document.createElement('button');close.type='button';close.textContent='Récupérer';close.onclick=()=>toast.classList.remove('visible');toast.append(heading,detail,close);toast.classList.add('visible');
+}
+function grantLevelSupplies(level){
+ const reward={parts:[],fragments:25+level*5};
+ fragments+=reward.fragments;reward.parts.push('+'+reward.fragments+' fragments');
+ if(level%3===0){loot.essence=(loot.essence||0)+1;reward.parts.push('+1 essence spectrale')}
+ if(level%5===0){loot.catalyst=(loot.catalyst||0)+1;reward.parts.push('+1 catalyseur')}
+ return reward;
+}
 function awardPlayerXP(amount,reason=''){
  amount=Math.max(0,Math.floor(Number(amount)||0));if(!amount)return 0;
  playerProgress.xp+=amount;let levels=0,rewards=[];
- while(playerProgress.xp>=playerXpRequired(playerProgress.level)){playerProgress.xp-=playerXpRequired(playerProgress.level);playerProgress.level++;levels++;const reward=grantMilestoneReward(playerProgress.level);if(reward)rewards.push({level:playerProgress.level,card:reward})}
- localStorage.setItem('eg_player_progress',JSON.stringify(playerProgress));if(rewards.length){save();rewards.forEach((r,i)=>setTimeout(()=>showMilestoneCard(r.card,r.level),i*1800));if(typeof renderCards==='function')renderCards()}
+ while(playerProgress.xp>=playerXpRequired(playerProgress.level)){playerProgress.xp-=playerXpRequired(playerProgress.level);playerProgress.level++;levels++;const supplies=grantLevelSupplies(playerProgress.level);const card=grantMilestoneReward(playerProgress.level);rewards.push({level:playerProgress.level,supplies,card})}
+ localStorage.setItem('eg_player_progress',JSON.stringify(playerProgress));
+ if(rewards.length){save();rewards.forEach((r,i)=>setTimeout(()=>{if(r.card)showMilestoneCard(r.card,r.level);else showLevelUpSupplies(r.level,r.supplies)},i*2200));if(typeof renderCards==='function')renderCards();if(typeof renderCrafting==='function'&&$('craftInventory'))renderCrafting()}
  renderPlayerProgress();if($('hubMissionPreview'))renderHubDashboard();
  const status=$('soundStatus');if(status)status.textContent='+'+amount+' XP joueur'+(levels?' · Niveau '+playerProgress.level+' atteint !':'');
  return levels;
