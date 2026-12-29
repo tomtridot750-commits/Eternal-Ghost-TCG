@@ -595,6 +595,38 @@
 @media(max-width:760px){.title-screen-v2{padding:0 22px 76px}.title-topline{padding:18px 0;font-size:9px}.title-top-tag{display:none}.title-stage{grid-template-columns:1fr;gap:0;align-content:center}.title-copy{padding:50px 0 20px}.title-screen-v2 .game-title{font-size:clamp(52px,14vw,84px);margin:22px 0 14px}.title-screen-v2 .tagline{font-size:18px}.title-screen-v2 .title-intro{font-size:12px;max-width:420px}.title-art{position:absolute;inset:5% -18% 0 30%;min-height:0;opacity:.33;pointer-events:none}.title-art-backdrop{width:85vw}.title-art-ring{width:72vw}.ring-b{width:58vw}.title-moon{width:42vw}.title-obelisk{height:48vh;width:22vw}.title-card-ghost{right:7%;bottom:18%;width:100px;height:145px}.title-screen-v2 .title-bottom{gap:9px;font-size:7px;letter-spacing:.08em}.title-music-btn{top:auto;bottom:65px;right:22px;padding:8px 11px}.title-music-btn span{font-size:9px}}
 @media(max-width:390px){.title-screen-v2{padding-left:17px;padding-right:17px}.title-screen-v2 .game-title{font-size:48px}.title-screen-v2 .title-bottom{gap:6px;font-size:6px}.title-music-btn{right:17px}}
 @media(prefers-reduced-motion:reduce){.title-screen-v2 *,.title-screen-v2:before,.title-screen-v2:after{animation:none!important;transition:none!important}}
+
+/* Habillage immersif des onglets */
+.page{position:relative;isolation:isolate;min-height:70vh;padding:1px 0 34px}
+.page:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-12px -18px 0;border-radius:26px;background:radial-gradient(ellipse at 12% 8%,#8d70c52b,transparent 34%),radial-gradient(ellipse at 92% 30%,#d4ad7130,transparent 29%),linear-gradient(145deg,#17142688,#090a1480 65%,#21172b55)}
+.page:after{content:"✧   ·   ✦   ·   ✧";position:absolute;z-index:-1;pointer-events:none;right:3%;top:145px;color:#d9c18a19;font:clamp(28px,5vw,58px) Georgia,serif;letter-spacing:.28em;transform:rotate(-12deg)}
+.page-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(15px,3vw,28px);min-height:158px;margin:0 0 22px;padding:clamp(19px,4vw,32px);border:1px solid #c9a76b55;border-radius:20px;background:linear-gradient(112deg,#302341f2 0%,#171727f5 58%,#242033ed 100%);box-shadow:0 18px 42px #0005,inset 0 1px #ffffff18}
+.page-hero:before{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:7%;top:-90px;border:1px solid #e8ca8b25;border-radius:50%;box-shadow:0 0 0 22px #e8ca8b08,0 0 0 48px #e8ca8b06,0 0 70px #b89be52b}
+.page-hero:after{content:"";position:absolute;z-index:-1;right:10%;bottom:-55px;width:170px;height:170px;background:radial-gradient(circle,#d8bb7c24,transparent 68%)}
+.page-hero-icon{flex:0 0 82px;width:82px;height:82px;display:grid;place-items:center;border:1px solid #e5c78577;border-radius:22px;background:linear-gradient(145deg,#ffffff18,#a88bd51c);font-size:43px;box-shadow:0 0 34px #c7a6ff22,inset 0 1px #ffffff22}
+.page-hero-copy{min-width:0}
+.page-hero-kicker{color:#d8bd83;font-size:10px;font-weight:850;letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px}
+.page-hero h1{font:700 clamp(27px,5vw,42px)/1.06 Georgia,serif;color:#f5e4bd;margin:0 0 9px;text-shadow:0 4px 22px #c3a2ff33}
+.page-hero p{margin:0;max-width:620px;color:#c5bfd1;font-size:13px;line-height:1.55}
+.page-hero .hero-mark{position:absolute;right:clamp(20px,7vw,86px);top:50%;transform:translateY(-50%);font:110px Georgia,serif;color:#e8c77e13;pointer-events:none}
+.page .panel{position:relative;border-color:#75618b88;background:linear-gradient(145deg,#211d32f2,#11121ff5 75%);box-shadow:0 14px 34px #0004,inset 0 1px #ffffff0b}
+.page .panel h2{letter-spacing:.01em}
+.page .panel h3{color:#e5cc98}
+.page .zone,.page .encyclopedia-progress{box-shadow:0 9px 22px #0003}
+.page .zone{background:linear-gradient(120deg,#29243b,#151725);border-color:#69577d}
+.page .card,.page .hub-card,.page .team-pick{box-shadow:0 10px 24px #0003}
+.page .card{background:linear-gradient(155deg,#302945,#171827 70%);border-color:#66577c}
+.page .card:hover,.page .zone:hover{border-color:#d5b978;box-shadow:0 14px 30px #0006;transform:translateY(-2px);transition:.2s}
+.page .muted{color:#c1bbcf}
+.page .back{position:relative;z-index:1;margin:0 0 13px;padding:9px 13px;border:1px solid #78648f77;border-radius:30px;background:#211c32aa;color:#e0d1f6}
+.page .back:hover{background:#403354;border-color:#d4b77c}
+.page-hero[data-theme="blue"]{background:linear-gradient(112deg,#1d3044,#171727 58%,#29243a)}
+.page-hero[data-theme="green"]{background:linear-gradient(112deg,#203b32,#171b25 58%,#29283a)}
+.page-hero[data-theme="red"]{background:linear-gradient(112deg,#48251f,#211923 58%,#302034)}
+.page-hero[data-theme="gold"]{background:linear-gradient(112deg,#40331f,#211d2b 58%,#30263b)}
+@media(max-width:560px){.page{padding-bottom:24px}.page-hero{min-height:130px;gap:13px;padding:17px 15px;margin-bottom:15px;border-radius:16px}.page-hero-icon{flex-basis:58px;width:58px;height:58px;font-size:31px;border-radius:16px}.page-hero h1{font-size:27px}.page-hero p{font-size:12px;max-width:100%}.page-hero .hero-mark{right:5px;font-size:75px;opacity:.7}.page:after{font-size:25px;top:125px}}
+@media(prefers-reduced-motion:reduce){.page .card:hover,.page .zone:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -794,7 +826,29 @@ function marketBuy(type,price,idx){if(spectralCoins<price){uiSfx('open');$('mark
 function renderMarket(){daily=dailyData();$('marketBalance').textContent='🪙 '+spectralCoins+' pièces spectrales · renouvellement à minuit (heure de Paris)';const offers=$('marketDaily');offers.innerHTML='';for(let i=0;i<3;i++){const ix=marketOfferIndex(i),p=pool[ix],price=500+rarity.indexOf(poolRarities[ix])*350,d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art"></div><span class="rarity"></span><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('.card-art').textContent=p[2];d.querySelector('.rarity').textContent=poolRarities[ix];d.querySelector('h3').textContent=p[0];d.querySelector('p').textContent=p[1]+' · '+price+' pièces';d.querySelector('button').onclick=()=>marketBuy('card',price,ix);offers.appendChild(d)}const items=[['fragments','25 fragments classiques','🧩',180],['essence','1 essence spectrale','✨',220],['catalyst','1 catalyseur d’amélioration','🔷',450],['pack','Carte aléatoire du marché','🎴',350]];$('marketItems').innerHTML='';items.forEach(([type,name,art,price])=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art">'+art+'</div><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('h3').textContent=name;d.querySelector('p').textContent=price+' pièces spectrales';d.querySelector('button').onclick=()=>marketBuy(type,price);$('marketItems').appendChild(d)})}
 function renderDaily(){daily=dailyData();const root=$('dailyMissions');root.innerHTML='';missionDefs.forEach(m=>{const count=Math.min(m.goal,daily.counts[m.id]||0),done=count>=m.goal,claimed=daily.claimed.includes(m.id),d=document.createElement('article');d.className='card';d.innerHTML='<h3></h3><p></p><div class="hp-track"><div class="hp-fill"></div></div><p class="muted"></p><button class="small-btn"></button>';d.querySelector('h3').textContent=m.name;d.querySelector('p').textContent=m.desc;d.querySelector('.hp-fill').style.width=(count/m.goal*100)+'%';d.querySelector('.muted').textContent=count+'/'+m.goal+' · Récompense : '+m.reward+' fragments classiques';const b=d.querySelector('button');b.textContent=claimed?'Récompense récupérée':done?'Récupérer la récompense':'En cours';b.disabled=!done||claimed;b.onclick=()=>{if(!done||claimed)return;daily.claimed.push(m.id);fragments+=m.reward;uiSfx('claim');save();saveDaily();renderDaily();$('dailyLog').textContent='Récompense récupérée : '+m.reward+' fragments classiques'};root.appendChild(d)})}
 
-function page(id){daily=dailyData();document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#sanctuaryNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
+const pageHeroConfig={
+boosters:{icon:'✦',kicker:'Le rituel des cinq âmes',title:'La Chambre des boosters',desc:'Brise les sceaux, révèle cinq cartes et laisse le destin décider quelles âmes rejoindront ta collection.',mark:'✧',theme:'gold'},
+collection:{icon:'🎴',kicker:'Le sanctuaire des collectionneurs',title:'Le Codex des âmes',desc:'Retrouve tes compagnons, observe leur évolution et façonne une équipe digne des royaumes oubliés.',mark:'❖',theme:'blue'},
+encyclopedia:{icon:'📖',kicker:'Archives interdites',title:'Les Chroniques vivantes',desc:'Explore les créatures recensées, les raretés découvertes et les silhouettes qui attendent encore d’être révélées.',mark:'✧',theme:'blue'},
+daily:{icon:'☾',kicker:'Épreuves du sanctuaire',title:'Les Serments du jour',desc:'Accomplis tes objectifs, relève les défis et rassemble les fragments nécessaires à ta prochaine aventure.',mark:'☽',theme:'gold'},
+adventure:{icon:'⚔️',kicker:'Au-delà du voile',title:'Les Cinq Royaumes',desc:'Traverse des terres oubliées, affronte des hordes hostiles et prépare-toi à défier les seigneurs de chaque royaume.',mark:'⚔',theme:'green'},
+crafting:{icon:'⚒️',kicker:'Forge et transmutation',title:'L’Atelier des anciens',desc:'Transforme tes matériaux, rassemble les fragments de boss et donne forme aux trésors arrachés aux profondeurs.',mark:'⌘',theme:'red'},
+dungeons:{icon:'🏰',kicker:'Épreuves hors du temps',title:'Les Donjons oubliés',desc:'Descends toujours plus profondément. Chaque victoire ouvre la voie à des adversaires plus redoutables et à un butin rare.',mark:'♜',theme:'red'}
+};
+function ensurePageHero(id){
+ const pageEl=document.getElementById(id),cfg=pageHeroConfig[id];
+ if(!pageEl||!cfg||pageEl.querySelector('.page-hero'))return;
+ const hero=document.createElement('header');hero.className='page-hero';hero.dataset.theme=cfg.theme;
+ const icon=document.createElement('div');icon.className='page-hero-icon';icon.textContent=cfg.icon;
+ const copy=document.createElement('div');copy.className='page-hero-copy';
+ const kicker=document.createElement('div');kicker.className='page-hero-kicker';kicker.textContent=cfg.kicker;
+ const title=document.createElement('h1');title.textContent=cfg.title;
+ const desc=document.createElement('p');desc.textContent=cfg.desc;
+ const mark=document.createElement('div');mark.className='hero-mark';mark.textContent=cfg.mark;
+ copy.append(kicker,title,desc);hero.append(icon,copy,mark);
+ const back=pageEl.querySelector('.back');pageEl.insertBefore(hero,back||pageEl.firstChild);
+}
+function page(id){daily=dailyData();ensurePageHero(id);document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#sanctuaryNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
 const guideSteps=[
 {title:'Bienvenue, voyageur.',text:'Je suis le Gardien du Sanctuaire. Je vais te montrer comment collectionner des cartes, renforcer ton équipe et explorer les royaumes d’Eternal Ghost TCG.'},
 {title:'Les boosters',text:'Dans Ouvrir des cartes, dépense tes fragments pour ouvrir un booster. Chaque booster révèle cinq cartes. Les différents boosters offrent des chances différentes d’obtenir les cartes les plus rares.'},
