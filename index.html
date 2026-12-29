@@ -656,6 +656,30 @@
 @media(max-width:560px){#zones.world-zone-grid{grid-template-columns:1fr;gap:12px}.world-art{height:128px}.world-art-icon{font-size:68px}.world-card-copy{padding:14px}.world-card-copy h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.world-art-icon{animation:none}}
 
+
+/* Cinq décors d'arène distincts, avec intensité dédiée aux mini-boss et boss */
+.battle-arena{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--world-light,#b99a69) 38%,transparent),transparent 46%),linear-gradient(180deg,color-mix(in srgb,var(--world-base,#26302d) 72%,#10131c),#10131b 68%,#080b12)!important;transition:background 1s ease,filter 1s ease}
+.battle-arena:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9;background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--world-light,#b99a69) 35%,transparent),transparent 48%),linear-gradient(180deg,#05081108,#050811b8)!important}
+.battle-arena:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 70px,#ffffff08 71px,transparent 73px),radial-gradient(ellipse at 50% 0%,#ffffff12,transparent 55%)!important}
+.battle-arena[data-world="0"]{background:radial-gradient(ellipse at 50% 85%,#7eaa5c55,transparent 48%),radial-gradient(ellipse at 18% 20%,#2b684b66,transparent 35%),linear-gradient(180deg,#203f35,#172821 48%,#0a1413)!important}
+.battle-arena[data-world="0"]:before{background:repeating-linear-gradient(90deg,transparent 0 12%,#9ac47a10 12.2% 12.7%,transparent 13%),radial-gradient(ellipse at 50% 75%,#9bc8792b,transparent 52%),linear-gradient(180deg,#0b241766,#07110dcc)!important}
+.battle-arena[data-world="1"]{background:radial-gradient(ellipse at 50% 78%,#b58a5a55,transparent 45%),linear-gradient(180deg,#4a3b2b,#29231e 48%,#100e10)!important}
+.battle-arena[data-world="1"]:before{background:repeating-linear-gradient(0deg,transparent 0 56px,#d6bd9412 57px 59px),repeating-linear-gradient(90deg,transparent 0 90px,#d6bd9410 91px 94px),linear-gradient(180deg,#1b151044,#08090dbb)!important}
+.battle-arena[data-world="2"]{background:radial-gradient(ellipse at 50% 85%,#ff6a2c77,transparent 44%),radial-gradient(ellipse at 12% 18%,#a92d1d66,transparent 35%),linear-gradient(180deg,#54261f,#291719 48%,#100b12)!important}
+.battle-arena[data-world="2"]:before{background:repeating-linear-gradient(170deg,transparent 0 48px,#ffb15a12 49px 51px),radial-gradient(ellipse at 50% 100%,#ff5b1d30,transparent 55%),linear-gradient(180deg,#180b0b33,#08080dcc)!important}
+.battle-arena[data-world="3"]{background:radial-gradient(ellipse at 50% 80%,#a4e7ff55,transparent 48%),linear-gradient(180deg,#31516b,#1a2c40 50%,#0a1422)!important}
+.battle-arena[data-world="3"]:before{background:repeating-linear-gradient(125deg,transparent 0 65px,#d9f7ff15 66px 68px),radial-gradient(ellipse at 50% 20%,#c9f4ff20,transparent 48%),linear-gradient(180deg,#10293a22,#050e1ccc)!important}
+.battle-arena[data-world="4"]{background:radial-gradient(ellipse at 50% 75%,#b89aff66,transparent 45%),radial-gradient(ellipse at 50% 5%,#8d70c455,transparent 38%),linear-gradient(180deg,#392d59,#211d3a 52%,#0b0c1a)!important}
+.battle-arena[data-world="4"]:before{background:repeating-radial-gradient(ellipse at 50% 30%,transparent 0 44px,#d5bdff12 46px 48px),linear-gradient(180deg,#19102e22,#08091bcc)!important}
+.battle-arena[data-phase="mini"]{box-shadow:inset 0 0 95px #000b,0 0 32px color-mix(in srgb,var(--world-light) 35%,transparent),0 24px 70px #000b!important}
+.battle-arena[data-phase="boss"]{box-shadow:inset 0 0 120px #000e,0 0 50px color-mix(in srgb,var(--world-light) 55%,transparent),0 24px 70px #000c!important;border-color:var(--world-light)!important}
+.battle-arena[data-phase="boss"] .battle-top{color:var(--world-light);text-shadow:0 0 14px var(--world-light)}
+.battle-arena[data-level="2"],.battle-arena[data-level="7"]{filter:saturate(1.12)}
+.battle-arena[data-level="3"],.battle-arena[data-level="8"]{filter:contrast(1.06) brightness(.97)}
+.battle-arena[data-level="4"],.battle-arena[data-level="9"]{filter:saturate(1.2) brightness(.94)}
+.battle-arena[data-level="5"]{filter:saturate(1.2) brightness(1.04)}
+.battle-arena[data-level="10"]{filter:saturate(1.3) contrast(1.1) brightness(.9)}
+
 </style>
 </head>
 <body>
@@ -763,7 +787,12 @@ let audioCtx=null,musicNodes=[],musicGains=[],musicTimer=null,soundEnabled=true,
 function audioReady(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
 function tone(freq,duration,type='sine',gain=.08,when=0,slide=0){const ctx=audioReady();if(!ctx||!soundEnabled)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(25,freq+slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*soundVolume),t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.03)}
 function stopBattleMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}musicNodes.forEach(n=>{try{n.stop()}catch(e){}});musicNodes=[];musicGains=[]}
-function startBattleMusic(isBoss=false){bossMood=!!isBoss;startAmbientMusic(bossMood?'boss':'battle')}
+function startBattleMusic(isBoss=false){
+ bossMood=!!isBoss;
+ const themes=['forest','ruins','ashes','frost','throne'];
+ const key=themes[selectedZone]||'forest';
+ startAmbientMusic(key+(bossMood?'Boss':'Battle'));
+}
 function startAmbientMusic(scene='hub'){
  stopBattleMusic();if(!soundEnabled)return;const ctx=audioReady();if(!ctx)return;
  // Chaque lieu possède son propre arrangement, son instrument principal et son rythme.
@@ -777,6 +806,16 @@ function startAmbientMusic(scene='hub'){
   market:{style:'ambient',notes:[440,523.25,659.25,587.33,493.88,440,392,493.88,587.33,659.25,783.99,659.25],chords:[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63]],bass:55,tempo:1750,wave:'sine'},
   dungeons:{style:'ambient',notes:[196,246.94,293.66,261.63,220,196,174.61,220,261.63,293.66,329.63,261.63],chords:[[98,146.83,196],[110,164.81,220],[87.31,130.81,174.61]],bass:43.65,tempo:2250,wave:'sine'},
   daily:{style:'ambient',notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,587.33,659.25,783.99],chords:[[261.63,329.63,392],[220,277.18,329.63],[246.94,293.66,369.99]],bass:65.41,tempo:1450,wave:'sine'},
+  forestBattle:{style:'flute',notes:[392,493.88,587.33,659.25,587.33,493.88,440,523.25,587.33,659.25,783.99,659.25],chords:[[196,246.94,293.66],[174.61,220,261.63],[164.81,196,246.94]],bass:49,tempo:1180,wave:'triangle'},
+  forestBoss:{style:'bossCombat',notes:[196,246.94,293.66,349.23,329.63,293.66,261.63,220,196,261.63,329.63,392],chords:[[98,146.83,196],[110,164.81,220],[87.31,130.81,174.61]],bass:41.2,tempo:1250,wave:'sawtooth'},
+  ruinsBattle:{style:'ritual',notes:[293.66,349.23,392,440,392,349.23,311.13,261.63,293.66,349.23,415.3,392],chords:[[146.83,196,233.08],[130.81,174.61,220],[116.54,155.56,196]],bass:43.65,tempo:1420,wave:'triangle'},
+  ruinsBoss:{style:'bossCombat',notes:[146.83,174.61,220,261.63,233.08,196,174.61,146.83,130.81,174.61,220,261.63],chords:[[73.42,110,146.83],[82.41,123.47,164.81],[65.41,98,130.81]],bass:36.71,tempo:1500,wave:'sawtooth'},
+  ashesBattle:{style:'rock',notes:[220,261.63,293.66,329.63,293.66,261.63,196,220,261.63,311.13,293.66,261.63],chords:[[110,164.81,220],[98,146.83,196],[116.54,174.61,233.08]],bass:55,tempo:760,wave:'sawtooth'},
+  ashesBoss:{style:'bossCombat',notes:[110,146.83,164.81,196,174.61,146.83,130.81,110,98,130.81,164.81,196],chords:[[55,82.41,110],[65.41,98,130.81],[49,73.42,98]],bass:32.7,tempo:980,wave:'sawtooth'},
+  frostBattle:{style:'harp',notes:[659.25,783.99,880,987.77,880,783.99,698.46,659.25,587.33,698.46,783.99,880],chords:[[220,329.63,440],[196,293.66,392],[174.61,261.63,349.23]],bass:55,tempo:1500,wave:'sine'},
+  frostBoss:{style:'bossCombat',notes:[164.81,196,246.94,293.66,261.63,220,196,164.81,146.83,196,246.94,293.66],chords:[[82.41,123.47,164.81],[73.42,110,146.83],[87.31,130.81,174.61]],bass:41.2,tempo:1720,wave:'sawtooth'},
+  throneBattle:{style:'ambient',notes:[261.63,329.63,392,523.25,493.88,392,349.23,440,523.25,587.33,659.25,523.25],chords:[[130.81,196,261.63],[146.83,220,293.66],[164.81,246.94,329.63]],bass:49,tempo:1350,wave:'sine'},
+  throneBoss:{style:'bossCombat',notes:[130.81,164.81,196,261.63,233.08,196,174.61,146.83,130.81,164.81,220,261.63],chords:[[65.41,98,130.81],[73.42,110,146.83],[82.41,123.47,164.81]],bass:32.7,tempo:1900,wave:'sawtooth'},
   battle:{style:'calmBattle',notes:[261.63,329.63,392,440,392,329.63,293.66,349.23,392,493.88,440,392],chords:[[130.81,164.81,196],[146.83,174.61,220],[110,146.83,196]],bass:55,tempo:3100,wave:'sine'},
   boss:{style:'calmBattle',notes:[220,261.63,329.63,392,329.63,293.66,261.63,220,196,246.94,293.66,329.63],chords:[[110,130.81,164.81],[98,123.47,146.83],[130.81,164.81,196]],bass:49,tempo:3400,wave:'sine'}
  };
@@ -834,7 +873,11 @@ function startAmbientMusic(scene='hub'){
   step++;
  };
  playNote();musicTimer=setInterval(playNote,t.tempo);
- const labels={title:'Piano fantasy · thème d’ouverture',hub:'Ambiance douce · sanctuaire',boosters:'Chœur spectral · invocation rituelle',collection:'Harpe · galerie des cartes',adventure:'Flûte · voyage',crafting:'Marimba · atelier',market:'Carillon feutré · marché spectral',dungeons:'Échos de pierre · donjons',daily:'Clochettes sereines · rituels quotidiens',battle:'Mélodie sereine · combat',boss:'Harmonie douce · boss'};
+ const labels={forestBattle:'Flûtes sylvestres · Forêt des Ombres',forestBoss:'Chant des racines · Morghal',
+  ruinsBattle:'Rituel des pierres · Ruines Maudites',ruinsBoss:'Pulsation des profondeurs · Vezarok',
+  ashesBattle:'Tambours de braise · Royaume des Cendres',ashesBoss:'Fureur volcanique · Seigneur des Cendres',
+  frostBattle:'Harpe de cristal · Abîme Gelé',frostBoss:'Écho du blizzard · Gardien du Givre',
+  throneBattle:'Chœur astral · Trône Éternel',throneBoss:'Marche du souverain · Boss final',title:'Piano fantasy · thème d’ouverture',hub:'Ambiance douce · sanctuaire',boosters:'Chœur spectral · invocation rituelle',collection:'Harpe · galerie des cartes',adventure:'Flûte · voyage',crafting:'Marimba · atelier',market:'Carillon feutré · marché spectral',dungeons:'Échos de pierre · donjons',daily:'Clochettes sereines · rituels quotidiens',battle:'Mélodie sereine · combat',boss:'Harmonie douce · boss'};
  $('soundStatus').textContent=labels[scene]||labels.hub;
 }
 function uiSfx(kind='open'){if(!soundEnabled)return;if(kind==='open'){tone(392,.22,'sine',.018,0);tone(587.33,.32,'sine',.014,.08);tone(783.99,.42,'sine',.009,.16)}else if(kind==='buy'||kind==='claim'){tone(523.25,.18,'sine',.035,0);tone(659.25,.24,'sine',.03,.1);tone(783.99,.38,'sine',.024,.2)}else if(kind==='enter'){tone(196,.42,'triangle',.03,0,-55);tone(293.66,.55,'sine',.02,.12);tone(392,.7,'sine',.014,.24)}}
@@ -1111,9 +1154,15 @@ async function runForestLevel(){
  if(battleBusy)return;battleBusy=true;audioReady();
  const level=worldLevels[selectedZone][selectedForestLevel-1],zoneIndex=selectedZone;
  const team=selectedTeam.map(i=>{const card=cards[i];return{cardIndex:i,name:card.name,art:card.art||'✧',atk:Number(card.atk),maxHp:Number(card.hp),hp:Number(card.hp),ability:abilityFor(card.name)}});
- $('battleArena').classList.remove('hidden');$('battleZone').textContent=zones[zoneIndex].name+' · Niveau '+level.level;startBattleMusic(false);$('battleContinue').classList.add('hidden');
+ $('battleArena').classList.remove('hidden');
+ const arena=$('battleArena'),worldPalettes=[['#315b3c','#9bbd68'],['#66503b','#c4a06b'],['#7c301d','#ff8a3d'],['#315c78','#b4e8ff'],['#49336d','#d5b5ff']];
+ const palette=worldPalettes[zoneIndex]||worldPalettes[0];
+ arena.dataset.world=String(zoneIndex);arena.dataset.level=String(level.level);arena.dataset.phase=level.boss?'boss':level.miniBoss?'mini':'normal';
+ arena.style.setProperty('--world-base',palette[0]);arena.style.setProperty('--world-light',palette[1]);
+ $('battleZone').textContent=zones[zoneIndex].name+' · Niveau '+level.level+' · '+(level.boss?'BOSS FINAL':level.miniBoss?'MINI-BOSS':'EXPÉDITION');
+ startBattleMusic(false);$('battleContinue').classList.add('hidden');
  for(let w=0;w<level.waves.length;w++){
-  if(w===2&&(level.miniBoss||level.boss))startBattleMusic(true);
+  if(w===2&&(level.miniBoss||level.boss)){arena.dataset.phase=level.boss?'boss':'mini';startBattleMusic(true);}
   $('battleAction').textContent='Prépare-toi pour la vague '+(w+1)+'/'+level.waves.length;
   const won=await fightGroup(level.waves[w],team,w+1);
   if(!won){awardCombatXP(team,15);$('battleRound').textContent='Défaite';$('battleAction').textContent='💀 ÉQUIPE VAINCUE · +15 XP pour chaque carte';stopBattleMusic();$('defeatOverlay').classList.add('show');$('defeatOverlay').setAttribute('aria-hidden','false');battleSfx('defeat');battleBusy=false;await wait(2800);$('defeatOverlay').classList.remove('show');$('defeatOverlay').setAttribute('aria-hidden','true');returnToZones();return}
