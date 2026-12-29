@@ -1288,28 +1288,46 @@ function cardArtSvg(item){
 function cardArtHTML(item,cls){
  const label=String(item.name||'Illustration').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
  const portraits={'Kaelthar':'kaelthar.jpg','Serya la Mage':'serya-la-mage.jpg','Draek l’Assassin':'draek-lassassin.jpg','Elthys le Paladin':'elthys-le-paladin.jpg','Varrik le Ranger':'varrik-le-ranger.jpg','Torvik le Berserker':'torvik-le-berserker.jpg','Nyssa l’Exploratrice':'nyssa-lexploratrice.jpg','Arkan le Tacticien':'arkan-le-tacticien.jpg','Lunara l’Inquisitrice':'lunara-linquisitrice.jpg','Dame Edria':'dame-edria.jpg','Valdrik le Chasseur':'valdrik-le-chasseur.jpg'};
- const pixabay={
-  ghost:'https://cdn.pixabay.com/photo/2025/12/29/08/21/ghost-spirit-10040798_1280.png',
-  skeleton:'https://cdn.pixabay.com/photo/2026/10/28/11/51/11-51-34-976_1280.png',
-  goblin:'https://cdn.pixabay.com/photo/2021/09/03/22/40/warrior-6596702_1280.png',
-  golem:'https://cdn.pixabay.com/photo/2025/01/05/01/24/ai-generated-9311108_1280.png',
-  serpent:'https://cdn.pixabay.com/photo/2016/12/30/11/08/snake-1940343_1280.png',
-  mage:'https://cdn.pixabay.com/photo/2020/03/04/09/27/women-4901069_1280.png',
-  assassin:'https://cdn.pixabay.com/photo/2020/05/26/14/33/assassin-5223336_1280.png',
-  necromancer:'https://cdn.pixabay.com/photo/2018/06/04/04/14/necromancer-3452376_1280.jpg'
- };
- const descriptor=(String(item.name||'')+' '+String(item.kind||'')).toLocaleLowerCase('fr');
- const remote= /squelette|nécro|osseux|sir osric|squeletor/.test(descriptor)?pixabay.skeleton:
-  /gobelin/.test(descriptor)?pixabay.goblin:
-  /golem|titan|colosse|pierre|magma/.test(descriptor)?pixabay.golem:
-  /serpent|dragon|reptile/.test(descriptor)?pixabay.serpent:
-  /esprit|fantôme|spectral|ombra/.test(descriptor)?pixabay.ghost:
-  /mage|sorci|chaman|alchimiste/.test(descriptor)?pixabay.mage:
-  /assassin/.test(descriptor)?pixabay.assassin:
-  /nécromancien/.test(descriptor)?pixabay.necromancer:null;
+ const d=(String(item.name||'')+' '+String(item.kind||'')).toLocaleLowerCase('fr');
  const portrait=portraits[item.name];
- const src=portrait?'assets/cards/'+portrait:remote||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtSvg(item));
+ const src=portrait?'assets/cards/'+portrait:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
  return '<img class="'+(cls||'')+'" alt="'+label+'" loading="lazy" decoding="async" src="'+src+'">';
+}
+function cardArtVariantSvg(item,d){
+ const name=String(item.name||'').toLocaleLowerCase('fr'),seed=[...name].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const frame=(body,bg)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#343047"/><stop offset="1" stop-color="'+bg+'"/></linearGradient><linearGradient id="m" x2="1" y2="1"><stop stop-color="#d0c4aa"/><stop offset=".5" stop-color="#69717a"/><stop offset="1" stop-color="#292e39"/></linearGradient></defs><rect width="640" height="520" rx="25" fill="url(#b)"/><circle cx="320" cy="220" r="205" fill="#d7bb8b" opacity=".09"/><ellipse cx="320" cy="455" rx="205" ry="28" fill="#05060b" opacity=".7"/>'+body+'<path d="M25 25h590v470H25z" fill="none" stroke="#b99b68" stroke-opacity=".35" stroke-width="3"/></svg>';
+ const eye=(x,y,c)=>'<path d="M'+(x-18)+' '+y+'q18 -17 36 0q-18 17 -36 0" fill="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#17131a"/>';
+ let body='',bg='#11131d';
+ if(/golem|titan|colosse|pierre|magma|gardien colossal|sentinelle/.test(d)){
+  const lava=/magma|lave|incandescent|primordial/.test(d),ice=/glace|givre/.test(d),small=/petit|éclat|ébréché/.test(d),ancient=/antique|primordial|roi|titan/.test(d),rock=lava?'#493b3b':ice?'#7896aa':small?'#817d70':'#68727a',glow=lava?'#ff8b38':ice?'#9ceaff':'#b8d5c7';
+  const w=small?65:ancient?145:105,top=small?285:ancient?90:175;
+  body='<g stroke="#252934" stroke-width="12" stroke-linejoin="round"><path d="M'+(320-w-55)+' '+(top+65)+'l-45 95 35 65 65 -35 -10 -105Z" fill="'+rock+'"/><path d="M'+(320+w+55)+' '+(top+65)+'l45 95 -35 65 -65 -35 10 -105Z" fill="'+rock+'"/><path d="M'+(320-w/2)+' '+(top+150)+'l-35 145 35 105h55l10 -115 10 115h55l35 -105 -35 -145Z" fill="url(#m)"/><path d="M'+(320-w)+' '+(top+30)+'l35 -45 70 0 35 45 20 100 -40 70 -105 10 -75 -45 -15 -95Z" fill="'+rock+'"/></g>'+eye(285,top+80,glow)+eye(355,top+80,glow)+'<path d="M320 '+(top+105)+'l-12 30 25 0Z" fill="'+glow+'"/>';
+  if(lava)body+='<path d="M255 '+(top+50)+'l25 35 -12 34 32 30m58 -99l-22 40 14 35 -30 28m-15 58l-20 35 22 28" fill="none" stroke="#ff9a42" stroke-width="12" stroke-linecap="round"/>';
+  else if(ice)body+='<path d="M250 '+top+'l-35 -65 60 35 45 -70 30 72 65 -40 -30 75" fill="#9bdff5" stroke="#d7f7ff" stroke-width="8"/>';
+  else if(small)body+='<g fill="#a5a08c" stroke="#303b3c" stroke-width="8"><circle cx="250" cy="'+(top+15)+'" r="26"/><circle cx="390" cy="'+(top+10)+'" r="22"/></g>';
+  else if(ancient)body+='<path d="M265 '+top+'l-35 -65 70 35 20 -65 30 65 70 -35 -35 65" fill="#8b9295" stroke="#242b35" stroke-width="10"/><path d="M270 '+(top+235)+'l50 30 50 -30" fill="none" stroke="'+glow+'" stroke-width="10"/>';
+  bg='#10131b';
+ }else if(/gobelin/.test(d)){
+  const king=/roi|seigneur|azhrek/.test(name),shaman=/chaman|alchimiste/.test(d),skin=king?'#6c8c42':shaman?'#78964e':'#628444';
+  body='<g stroke="#24202a" stroke-width="10" stroke-linejoin="round"><path d="M260 300l-25 125 55 18 30 -90 30 90 55 -18 -25 -125Z" fill="#44352e"/><path d="M250 205l-70 30 -35 100 48 20 65 -75m132 -75l70 30 35 100 -48 20 -65 -75" fill="'+skin+'"/><path d="M235 125l-65 -65 15 115 45 30m175 -80l65 -65 -15 115 -45 30" fill="'+skin+'"/><path d="M225 95q95 -70 190 0l-15 145 -80 55 -80 -55Z" fill="'+skin+'"/></g>'+eye(275,170,'#ffdb79')+eye(365,170,'#ffdb79')+'<path d="M285 235l35 18 35 -18" fill="none" stroke="#e9c69a" stroke-width="9"/>';
+  if(king)body+='<path d="M245 100l-20 -70 55 35 40 -65 40 65 55 -35 -20 70Z" fill="#c49b4f" stroke="#352a2a" stroke-width="10"/><circle cx="320" cy="88" r="12" fill="#f7e3a0"/>';
+  else if(shaman)body+='<path d="M205 105l-20 -80 55 45 45 -75 35 80 50 -65 20 95" fill="#6c4e82" stroke="#d1b4db" stroke-width="10"/><path d="M455 120l60 -120" stroke="#9d7442" stroke-width="14"/><circle cx="515" cy="0" r="20" fill="#8bd6a4"/>';
+  else body+='<path d="M430 300l80 95 -18 15 -100 -75Z" fill="#b1a68b" stroke="#2b2830" stroke-width="10"/>';
+  bg='#171a14';
+ }else if(/squelette|nécro|osseux|osric|morthan/.test(d)){
+  const knight=/chevalier|garde|morthan/.test(d),archer=/arbal|chasseur|archer/.test(d);
+  body='<g stroke="#25242b" stroke-width="10" stroke-linejoin="round"><path d="M275 280l-30 150 45 10 35 -100 35 100 45 -10 -30 -150Z" fill="#49434a"/><path d="M270 190l-65 35 -20 105 48 15 55 -85m64 -70l65 35 20 105 -48 15 -55 -85" fill="url(#m)"/><path d="M260 110q60 -60 120 0l-5 110 -55 50 -55 -50Z" fill="#d2c8b2"/></g>'+eye(285,160,'#ff8a43')+eye(355,160,'#ff8a43');
+  if(knight)body+='<path d="M230 225l-65 45 30 95 75 -35m140 -105l65 45 -30 95 -75 -35" fill="#666c78" stroke="#c1b6a1" stroke-width="12"/><path d="M320 260l-40 65 40 55 40 -55Z" fill="#8f8c82" stroke="#d5c8ae" stroke-width="8"/>';
+  else if(archer)body+='<path d="M465 80q110 125 0 250q-110 -125 0 -250Z" fill="none" stroke="#b38b54" stroke-width="12"/><path d="M465 80l0 250" stroke="#d9c49b" stroke-width="4"/>';
+  else body+='<path d="M465 35l-5 370" stroke="#a8895a" stroke-width="12"/><path d="M460 25l-25 45 50 0Z" fill="#c4c5c1" stroke="#35333b" stroke-width="8"/>';
+  bg='#17151b';
+ }else if(/serpent|dragon|reptile|vortex/.test(d)){
+  const boss=/boss|roi|ancien|géant|primordial|titan/.test(d),venom=/venin|toxique|marais/.test(d),scale=venom?'#64834f':boss?'#6b7562':'#4c8b82',accent=venom?'#b4d46c':'#d0b77a';
+  body='<path d="M110 430Q30 330 150 250T340 275Q515 305 470 155Q445 65 535 65" fill="none" stroke="#1e292b" stroke-width="'+(boss?112:82)+'" stroke-linecap="round"/><path d="M110 430Q30 330 150 250T340 275Q515 305 470 155Q445 65 535 65" fill="none" stroke="'+scale+'" stroke-width="'+(boss?82:58)+'" stroke-linecap="round"/><path d="M480 90q-10 -90 85 -70l45 60 -40 70 -65 -5Z" fill="'+scale+'" stroke="#202a2d" stroke-width="12"/><path d="M535 70l45 5" stroke="'+accent+'" stroke-width="12" stroke-linecap="round"/><path d="M560 130l-15 35 20 -8" fill="#e9d8b6"/><path d="M515 28l-15 -45 45 25 30 -40 5 55" fill="'+accent+'" stroke="#252a2a" stroke-width="8"/><circle cx="560" cy="45" r="9" fill="#ffdb72"/>';
+  for(let j=0;j<5;j++)body+='<path d="M'+(130+j*65)+' '+(340-Math.sin(j)*35)+'l-12 -35 30 15" fill="'+accent+'" stroke="#25302d" stroke-width="5"/>';
+  bg='#111a19';
+ }else return cardArtSvg(item);
+ return frame(body,bg);
 }
 function cardMarkup(item){const card=document.createElement('article');card.className='card';const rc={'Rare':'rare','Épique':'epic','Légendaire':'legendary','Mythique':'mythic'}[item.rarity]||'';if(rc)card.classList.add(rc);const art=document.createElement('div');art.className='card-art';art.innerHTML=cardArtHTML(item);const tag=document.createElement('span');tag.className='rarity';tag.textContent=item.rarity;const title=document.createElement('h3');title.textContent=item.name;const desc=document.createElement('p');desc.textContent=item.kind;const stats=document.createElement('p');stats.className='stats';stats.textContent='ATQ '+item.atk+' · PV '+item.hp;card.append(art,tag,title,desc,stats);return card}
 function showRevealCard(){const slot=$('reelCard'),item=revealCards[revealIndex];slot.className='reel-card';slot.innerHTML='';slot.appendChild(cardMarkup(item));$('revealProgress').textContent='Carte '+(revealIndex+1)+' / '+revealCards.length;$('revealNext').textContent=revealIndex===revealCards.length-1?'Voir les 5 cartes':'Carte suivante';requestAnimationFrame(()=>slot.classList.add('flip'))}
