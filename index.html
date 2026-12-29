@@ -470,7 +470,30 @@
 .guide-progress{height:5px;border-radius:8px;background:#ffffff18;overflow:hidden;margin:12px 0 22px}.guide-progress span{display:block;width:11.11%;height:100%;background:linear-gradient(90deg,#9a75c5,#e6c77e);transition:width .25s ease}
 .guide-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.guide-actions .primary{min-width:145px}
 @media(max-width:480px){.guide-panel{padding:22px 18px}.guide-character{width:88px;height:88px;font-size:49px}.guide-panel p{min-height:100px;font-size:14px}}
-\n.battle-status{display:block;min-height:16px;margin-top:5px;color:#e8cf9a!important;font-size:10px!important;line-height:1.35;text-align:center}.enemy-unit .battle-status,.fighter .battle-status{max-width:100%;overflow-wrap:anywhere}\n</style>
+\n.battle-status{display:block;min-height:16px;margin-top:5px;color:#e8cf9a!important;font-size:10px!important;line-height:1.35;text-align:center}.enemy-unit .battle-status,.fighter .battle-status{max-width:100%;overflow-wrap:anywhere}\n
+/* Navigation compacte persistante du sanctuaire */
+#game{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.topbar{padding:10px clamp(12px,3vw,30px);min-height:54px;gap:10px}
+.topbar .brand{font-size:clamp(12px,2.4vw,18px);letter-spacing:.07em}
+.topbar .resource{padding:7px 10px;font-size:11px;white-space:nowrap}
+.sound-bar{gap:6px;flex-wrap:nowrap}
+.sound-bar label,.sound-bar #soundStatus{display:none}
+.sound-bar input{width:62px}
+.sound-bar button{font-size:11px;padding:7px 9px}
+.sanctuary-nav{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:flex;align-items:stretch;justify-content:flex-start;gap:4px;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#171326f2,#090811fa);border-top:1px solid #c5a56b55;box-shadow:0 -10px 30px #0008;backdrop-filter:blur(16px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.sanctuary-nav::-webkit-scrollbar{display:none}
+.sanctuary-nav button{flex:1 0 70px;max-width:118px;min-width:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 5px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aaa2bd;font-size:10px;font-weight:650;white-space:nowrap}
+.sanctuary-nav button .nav-icon{font-size:20px;line-height:1.15}
+.sanctuary-nav button.active{color:#f3d89e;background:#d9bd8318;border-color:#d9bd8355}
+.sanctuary-nav button:active{transform:scale(.96)}
+#hub .hub-grid,#hub .section-label,#hub .footer-note{display:none}
+#hub .welcome{padding:18px 20px;margin-top:8px}
+#hub .welcome h2{font-size:clamp(22px,4vw,32px)}
+#hub .welcome p{font-size:13px}
+.layout{padding-top:16px;padding-bottom:24px}
+@media(min-width:701px){.sanctuary-nav{justify-content:center}.sanctuary-nav button{flex:0 1 112px}.layout{padding-bottom:32px}}
+@media(max-width:700px){.topbar{position:sticky;top:0;padding:9px 10px}.topbar .brand{max-width:52%;line-height:1.2}.sound-bar input{width:42px}.layout{padding:10px 10px 20px}.panel{padding:13px;border-radius:13px}.back{margin-bottom:5px}}
+</style>
 </head>
 <body>
 <section class="screen title-screen" id="titleScreen">
@@ -531,6 +554,17 @@
   <section id="crafting" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le savoir des anciens</div><h2>Atelier de fabrication</h2><p class="muted">Utilise les matériaux récupérés pendant tes victoires pour fabriquer des fragments ou reconstituer les cartes des boss.</p><div id="craftInventory" class="craft-inventory"></div><h3>Recettes de fabrication</h3><div id="craftRecipes" class="craft-recipes"></div><div id="craftLog" class="log" aria-live="polite"></div></div></section>
 <section id="dungeons" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Un monde séparé de l’histoire</div><h2>Donjons oubliés</h2><div id="dungeonCatalog" class="cards"></div><div id="dungeonLevels" class="cards hidden"><button id="backToDungeonCatalog" class="back" type="button">← Retour aux donjons</button></div><div id="dungeonLog" class="log"></div></div></section>
  </main>
+ <nav class="sanctuary-nav" id="sanctuaryNav" aria-label="Navigation principale">
+  <button type="button" data-page="hub"><span class="nav-icon">🏛️</span><span>Accueil</span></button>
+  <button type="button" data-page="adventure"><span class="nav-icon">🗝️</span><span>Aventure</span></button>
+  <button type="button" data-page="dungeons"><span class="nav-icon">🏰</span><span>Donjons</span></button>
+  <button type="button" data-page="collection"><span class="nav-icon">🎴</span><span>Mes cartes</span></button>
+  <button type="button" data-page="boosters"><span class="nav-icon">✦</span><span>Boosters</span></button>
+  <button type="button" data-page="encyclopedia"><span class="nav-icon">📚</span><span>Encyclopédie</span></button>
+  <button type="button" data-page="market"><span class="nav-icon">🛒</span><span>Marché</span></button>
+  <button type="button" data-page="crafting"><span class="nav-icon">⚒️</span><span>Atelier</span></button>
+  <button type="button" data-page="daily"><span class="nav-icon">🌙</span><span>Mission</span></button>
+ </nav>
 </div>
 <div id="victoryOverlay" class="victory-overlay" aria-hidden="true"><div class="victory-panel"><div class="victory-rays">✦ ✧ ✦</div><div class="victory-kicker">ETERNAL GHOST TCG</div><div class="victory-crown">👑</div><h2>VICTOIRE !</h2><p id="victorySubtitle" class="victory-subtitle">Le boss est vaincu.</p><div id="victoryRewards" class="victory-rewards"></div><button id="victoryClose" class="primary">Récupérer mes récompenses</button></div></div>
 <div id="defeatOverlay" class="victory-overlay defeat-overlay" aria-hidden="true"><div class="victory-panel defeat-panel"><div class="defeat-rift">☠</div><div class="victory-kicker">ETERNAL GHOST TCG</div><h2>DÉFAITE</h2><p class="victory-subtitle">Ton équipe a été vaincue… Relève-toi et retente le niveau.</p><div class="defeat-caption">TES CARTES ONT BESOIN DE TOI</div></div></div><div id="guideOverlay" class="guide-overlay" aria-hidden="true"><section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-topline"><span>ETERNAL GHOST TCG</span><span id="guideStep">ÉTAPE 1 / 9</span></div><div class="guide-character" aria-hidden="true">🧙‍♂️</div><div class="guide-kicker">LE GARDIEN DU SANCTUAIRE</div><h2 id="guideTitle">Bienvenue, voyageur.</h2><p id="guideText">Je serai ton guide dans les royaumes oubliés.</p><div class="guide-progress"><span id="guideProgress"></span></div><div class="guide-actions"><button id="guideSkip" class="small-btn" type="button">Passer le tutoriel</button><button id="guideNext" class="primary" type="button">Suivant →</button></div></section></div>
@@ -646,7 +680,7 @@ function marketBuy(type,price,idx){if(spectralCoins<price){uiSfx('open');$('mark
 function renderMarket(){daily=dailyData();$('marketBalance').textContent='🪙 '+spectralCoins+' pièces spectrales · renouvellement à minuit (heure de Paris)';const offers=$('marketDaily');offers.innerHTML='';for(let i=0;i<3;i++){const ix=marketOfferIndex(i),p=pool[ix],price=500+rarity.indexOf(poolRarities[ix])*350,d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art"></div><span class="rarity"></span><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('.card-art').textContent=p[2];d.querySelector('.rarity').textContent=poolRarities[ix];d.querySelector('h3').textContent=p[0];d.querySelector('p').textContent=p[1]+' · '+price+' pièces';d.querySelector('button').onclick=()=>marketBuy('card',price,ix);offers.appendChild(d)}const items=[['fragments','25 fragments classiques','🧩',180],['essence','1 essence spectrale','✨',220],['catalyst','1 catalyseur d’amélioration','🔷',450],['pack','Carte aléatoire du marché','🎴',350]];$('marketItems').innerHTML='';items.forEach(([type,name,art,price])=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art">'+art+'</div><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('h3').textContent=name;d.querySelector('p').textContent=price+' pièces spectrales';d.querySelector('button').onclick=()=>marketBuy(type,price);$('marketItems').appendChild(d)})}
 function renderDaily(){daily=dailyData();const root=$('dailyMissions');root.innerHTML='';missionDefs.forEach(m=>{const count=Math.min(m.goal,daily.counts[m.id]||0),done=count>=m.goal,claimed=daily.claimed.includes(m.id),d=document.createElement('article');d.className='card';d.innerHTML='<h3></h3><p></p><div class="hp-track"><div class="hp-fill"></div></div><p class="muted"></p><button class="small-btn"></button>';d.querySelector('h3').textContent=m.name;d.querySelector('p').textContent=m.desc;d.querySelector('.hp-fill').style.width=(count/m.goal*100)+'%';d.querySelector('.muted').textContent=count+'/'+m.goal+' · Récompense : '+m.reward+' fragments classiques';const b=d.querySelector('button');b.textContent=claimed?'Récompense récupérée':done?'Récupérer la récompense':'En cours';b.disabled=!done||claimed;b.onclick=()=>{if(!done||claimed)return;daily.claimed.push(m.id);fragments+=m.reward;uiSfx('claim');save();saveDaily();renderDaily();$('dailyLog').textContent='Récompense récupérée : '+m.reward+' fragments classiques'};root.appendChild(d)})}
 
-function page(id){daily=dailyData();document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
+function page(id){daily=dailyData();document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#sanctuaryNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='collection')renderCards();if(id==='encyclopedia')renderEncyclopedia();if(id==='adventure')renderZones();if(id==='dungeons')renderDungeon();if(id==='crafting')renderCrafting();if(id==='market')renderMarket();if(id==='daily')renderDaily();startAmbientMusic(id);if(['market','dungeons','daily'].includes(id))uiSfx('open');window.scrollTo({top:0,behavior:'smooth'})}
 const guideSteps=[
 {title:'Bienvenue, voyageur.',text:'Je suis le Gardien du Sanctuaire. Je vais te montrer comment collectionner des cartes, renforcer ton équipe et explorer les royaumes d’Eternal Ghost TCG.'},
 {title:'Les boosters',text:'Dans Ouvrir des cartes, dépense tes fragments pour ouvrir un booster. Chaque booster révèle cinq cartes. Les différents boosters offrent des chances différentes d’obtenir les cartes les plus rares.'},
