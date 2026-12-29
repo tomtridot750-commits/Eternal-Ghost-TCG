@@ -604,7 +604,11 @@ async function runDungeonLevel(){
  $('battleRound').textContent='Niveau terminé';$('battleAction').textContent='👑 DONJON TERMINÉ · +'+coins+' pièces spectrales'+(info?' · +'+shardGain+' fragments de '+info.name:'');$('victorySubtitle').textContent=info?'Le boss '+info.name+' est vaincu.':'Niveau '+level+' des Profondeurs de Pierre terminé.';$('victoryRewards').innerHTML='<div>🪙 +'+coins+' pièces spectrales</div>'+(info?'<div>🧩 +'+shardGain+' fragments de '+info.name+' ('+dungeonShards[info.shardKey]+'/'+info.needed+')</div>':'')+'<div>⚔ Tentative '+attempt+' · difficulté +'+Math.round((multiplier-1)*100)+' %</div>';$('victoryOverlay').classList.add('show');$('victoryOverlay').setAttribute('aria-hidden','false');battleSfx('victory');battleBusy=false;
 }
 function renderZones(){
- const el=$('zones');el.innerHTML='';$('worldLevelSelect').classList.add('hidden');
+ const el=$('zones');
+ /* Réinitialise uniquement l'affichage de navigation, jamais la progression. */
+ el.innerHTML='';el.classList.remove('hidden');
+ $('worldLevelSelect').classList.add('hidden');$('teamSelect').classList.add('hidden');$('battleArena').classList.add('hidden');
+ selectedForestLevel=0;selectedDungeonLevel=0;
  zones.forEach((z,i)=>{
   const d=document.createElement('div');d.className='zone world-choice';
   d.innerHTML='<div class="eyebrow"></div><h3></h3><button class="primary"></button>';
@@ -616,6 +620,7 @@ function renderZones(){
  });
 }
 function showForestLevels(){
+ if(!Array.isArray(worldLevels[selectedZone])||worldLevels[selectedZone].length!==10){$('adventurelog').textContent='Impossible de charger les niveaux de ce monde. Recharge la page et réessaie.';return}
  $('zones').classList.add('hidden');$('worldLevelSelect').classList.remove('hidden');
  $('worldEyebrow').textContent='MONDE '+(selectedZone+1);
  $('worldName').textContent=zones[selectedZone].name;
