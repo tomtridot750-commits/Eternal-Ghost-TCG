@@ -419,6 +419,32 @@
  .battle-arena>.battle-row .enemy-art,.battle-arena>.battle-row .fighter-art{height:105px!important;min-height:105px!important}
 }
 
+
+/* Cartes de collection plus compactes, avec une illustration plus dominante */
+#collectioncards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+#collectioncards .card{padding:9px;min-height:0}
+#collectioncards .card-art{height:178px!important;margin:-2px -2px 7px}
+#collectioncards .card h3{font-size:15px;line-height:1.2}
+#collectioncards .card p{font-size:11px;line-height:1.3;margin:5px 0}
+#collectioncards .rarity{font-size:9px;letter-spacing:.1em}
+#collectioncards .actions{gap:5px;margin-top:7px}
+#collectioncards .small-btn{padding:7px 8px;font-size:10px}
+.encyclopedia-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:9px}
+.encyclopedia-card{padding:9px}
+.encyclopedia-card .card-art{height:158px!important}
+.encyclopedia-card h4{font-size:14px;line-height:1.2}
+@media(max-width:480px){
+ #collectioncards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #collectioncards .card{padding:8px}
+ #collectioncards .card-art{height:155px!important}
+ #collectioncards .card h3{font-size:14px}
+ #collectioncards .small-btn{padding:7px 6px;font-size:10px}
+ .encyclopedia-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .encyclopedia-card{padding:7px}
+ .encyclopedia-card .card-art{height:140px!important}
+ .encyclopedia-card h4{font-size:13px}
+}
+
 </style>
 </head>
 <body>
