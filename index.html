@@ -275,6 +275,20 @@
  #battleEnemy small,#battleTeam small{font-size:8px}
 }
  .dungeon-level-card{border:1px solid #5b4b68;border-radius:14px;background:linear-gradient(145deg,#282238,#12111d);padding:14px}.dungeon-level-card h3{margin:0 0 7px;color:#f0d9a8}.dungeon-level-card button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Correctif final mobile donjon : cette règle doit primer sur les styles globaux */
+#dungeonCatalog{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+#dungeonCatalog>.card{display:block!important;width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;padding:12px!important}
+#dungeonCatalog>.card>.hub-art{display:grid!important;height:104px!important;min-height:104px!important;max-height:104px!important;width:100%!important;margin:0 0 10px!important;font-size:46px!important;box-sizing:border-box!important}
+#dungeonCatalog>.card h3{font-size:19px!important;line-height:1.2!important}
+#dungeonCatalog>.card p{font-size:12px!important;line-height:1.4!important}
+#dungeonCatalog>.card>.primary{display:block!important;width:100%!important;min-height:46px!important;margin-top:10px!important}
+#dungeonLevels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}
+#dungeonLevels>.card{min-width:0!important;min-height:0!important;height:auto!important;padding:9px!important;box-sizing:border-box!important}
+#dungeonLevels>.card h3{font-size:14px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+#dungeonLevels>.card p{font-size:10px!important;line-height:1.35!important}
+#dungeonLevels>.card>.primary,#dungeonLevels>.card>.small-btn{width:100%!important;min-height:40px!important;padding:8px 4px!important;font-size:10px!important;white-space:normal!important}
+@media(min-width:701px){#dungeonCatalog{grid-template-columns:minmax(0,360px)!important}#dungeonLevels{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -533,8 +547,8 @@ function renderDungeon(){
  const entry=document.createElement('article');entry.className='card';entry.innerHTML='<div class="hub-art art-gate">🪨</div><h3>Donjon du Golem</h3><p>Les Profondeurs de Pierre · Dix niveaux, des variantes de Golems toujours plus dangereuses et un Titan Primordial mythique.</p><p>Progression : '+dungeonProgress+'/10 niveaux</p><button class="primary">Explorer ce donjon</button>';entry.querySelector('button').onclick=()=>showGolemDungeon();catalog.appendChild(entry);
 }
 function showGolemDungeon(){const catalog=$('dungeonCatalog'),root=$('dungeonLevels');catalog.classList.add('hidden');root.classList.remove('hidden');root.innerHTML='';
- $('dungeonIntro').textContent='Progression : '+dungeonProgress+'/10 niveaux · Difficulté +10 % à chaque nouvelle tentative de chaque niveau. Les pièces spectrales se gagnent uniquement ici.';
- dungeonLevelDefs.forEach((d,i)=>{const level=i+1,attempts=Number(dungeonAttempts[level]||0),winsHere=Number(dungeonWins[level]||0),locked=level>dungeonProgress+1,info=dungeonBossInfo[level],tile=document.createElement('article');tile.className='card';const h=document.createElement('h3');h.textContent='Niveau '+level+' · '+d.name;tile.appendChild(h);const tag=document.createElement('span');tag.className='rarity';tag.textContent=d.rarity;tile.appendChild(tag);const p=document.createElement('p');p.textContent=level===5?'☠ Grand boss de palier · trois vagues.':level===10?'👑 Boss ultime du donjon · trois vagues.':'⚔ Trois vagues · créatures et boss renforcés.';tile.appendChild(p);const stat=document.createElement('p');stat.textContent='Tentatives : '+attempts+' · Renforcement pour la prochaine : +'+(attempts*10)+' % · Victoires : '+winsHere;tile.appendChild(stat);
+ $('dungeonIntro').textContent='Progression : '+dungeonProgress+'/10 niveaux · Les pièces spectrales se gagnent uniquement ici.';
+ dungeonLevelDefs.forEach((d,i)=>{const level=i+1,attempts=Number(dungeonAttempts[level]||0),winsHere=Number(dungeonWins[level]||0),locked=level>dungeonProgress+1,info=dungeonBossInfo[level],tile=document.createElement('article');tile.className='card';const h=document.createElement('h3');h.textContent='Niveau '+level+' · '+d.name;tile.appendChild(h);const tag=document.createElement('span');tag.className='rarity';tag.textContent=d.rarity;tile.appendChild(tag);const p=document.createElement('p');p.textContent=level===5?'☠ Grand boss de palier · trois vagues.':level===10?'👑 Boss ultime du donjon · trois vagues.':'⚔ Trois vagues · créatures et boss renforcés.';tile.appendChild(p);const stat=document.createElement('p');stat.textContent='Tentatives : '+attempts+' · Victoires : '+winsHere;tile.appendChild(stat);
  if(info){const n=Number(dungeonShards[info.shardKey]||0),sp=document.createElement('p');sp.textContent='Fragments de '+info.name+' : '+n+'/'+info.needed;tile.appendChild(sp);const craft=document.createElement('button');craft.className='small-btn';craft.textContent=n>=info.needed?'Reconstruire la carte':'Fragments '+n+'/'+info.needed;craft.disabled=n<info.needed||cards.some(c=>c.sourceId==='dungeon:'+info.shardKey);craft.onclick=()=>craftDungeonBoss(level);tile.appendChild(craft)}
  const go=document.createElement('button');go.className='primary';go.textContent=locked?'🔒 Niveau verrouillé':'Entrer dans le niveau';go.disabled=locked;go.style.marginTop='9px';go.onclick=()=>prepareDungeonLevel(level);tile.appendChild(go);root.appendChild(tile)});
 }
