@@ -341,6 +341,16 @@
 #battleEnemy[data-count="2"],#battleTeam[data-count="2"]{grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;}
 #battleEnemy .enemy-unit,#battleTeam .fighter{min-width:0;height:100%;}
 @media(max-width:559px){#battleEnemy,#battleTeam{display:flex;flex-flow:row nowrap;justify-content:flex-start;gap:7px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:thin;}#battleEnemy .enemy-unit,#battleTeam .fighter{flex:0 0 112px;width:112px;min-height:174px;}#battleEnemy[data-count="2"],#battleTeam[data-count="2"]{justify-content:center;}}
+
+/* Arène lisible : ennemis en haut, équipe du joueur en dessous */
+.battle-arena{display:block!important;}
+.battle-arena>#battleEnemy,.battle-arena>#battleTeam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;width:100%;margin:14px 0 20px;}
+.battle-arena>#battleEnemy:before,.battle-arena>#battleTeam:before{display:block;grid-column:1/-1;text-align:left;font-size:12px;font-weight:900;letter-spacing:.18em;padding:0 2px 8px;border-bottom:1px solid #ffffff30;margin-bottom:2px;}
+.battle-arena>#battleEnemy:before{content:"ENNEMIS";color:#ffb6a5;}
+.battle-arena>#battleTeam:before{content:"TON ÉQUIPE";color:#a9e3b6;}
+.battle-arena>.battle-vs{display:none!important;}
+.battle-arena>#battleEnemy .enemy-unit,.battle-arena>#battleTeam .fighter{width:100%;min-width:0;max-width:none;}
+@media(max-width:559px){.battle-arena>#battleEnemy,.battle-arena>#battleTeam{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 17px}.battle-arena>#battleEnemy:before,.battle-arena>#battleTeam:before{font-size:11px}.battle-side-roster[data-count="3"]>*:nth-child(3){grid-column:auto;width:100%;justify-self:stretch}}
 </style>
 </head>
 <body>
