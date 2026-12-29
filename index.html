@@ -345,12 +345,9 @@
 /* Arène lisible : ennemis en haut, équipe du joueur en dessous */
 .battle-arena{display:block!important;}
 .battle-arena>#battleEnemy,.battle-arena>#battleTeam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;width:100%;margin:14px 0 20px;}
-.battle-arena>#battleEnemy:before,.battle-arena>#battleTeam:before{display:block;grid-column:1/-1;text-align:left;font-size:12px;font-weight:900;letter-spacing:.18em;padding:0 2px 8px;border-bottom:1px solid #ffffff30;margin-bottom:2px;}
-.battle-arena>#battleEnemy:before{content:"ENNEMIS";color:#ffb6a5;}
-.battle-arena>#battleTeam:before{content:"TON ÉQUIPE";color:#a9e3b6;}
 .battle-arena>.battle-vs{display:none!important;}
 .battle-arena>#battleEnemy .enemy-unit,.battle-arena>#battleTeam .fighter{width:100%;min-width:0;max-width:none;}
-@media(max-width:559px){.battle-arena>#battleEnemy,.battle-arena>#battleTeam{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 17px}.battle-arena>#battleEnemy:before,.battle-arena>#battleTeam:before{font-size:11px}.battle-side-roster[data-count="3"]>*:nth-child(3){grid-column:auto;width:100%;justify-self:stretch}}
+@media(max-width:559px){.battle-arena>#battleEnemy,.battle-arena>#battleTeam{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 17px}.battle-side-roster[data-count="3"]>*:nth-child(3){grid-column:auto;width:100%;justify-self:stretch}}
 
 /* Disposition définitive de l'arène : deux rangées verticales distinctes. */
 .battle-arena{display:block!important;grid-template:none!important;}
@@ -413,7 +410,7 @@
     <div id="teamSelect" class="hidden"><button id="backFromTeam" class="back" type="button">← Retour aux niveaux</button><h3>Prépare ton équipe</h3><p class="muted">Choisis jusqu’à trois combattants.</p><div id="teamCards" class="team-grid"></div><div class="row" style="gap:10px;flex-wrap:wrap"><button id="startBattle" class="primary" disabled>Lancer le combat</button><button id="cancelBattle" class="small-btn">Annuler</button></div></div>
     <div id="battleArena" class="battle-arena hidden">
      <div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div>
-     <section class="battle-row battle-enemy-row"><h3 class="battle-row-title">ENNEMIS</h3><div id="battleEnemy" class="battle-side-roster" data-count="0"></div></section><section class="battle-row battle-team-row"><h3 class="battle-row-title">TON ÉQUIPE</h3><div id="battleTeam" class="battle-side-roster" data-count="0"></div></section>
+     <section class="battle-row battle-enemy-row"><div id="battleEnemy" class="battle-side-roster" data-count="0"></div></section><section class="battle-row battle-team-row"><div id="battleTeam" class="battle-side-roster" data-count="0"></div></section>
      <div id="battleAction" class="battle-action">Le combat va commencer…</div>
      <div id="battleIntro" class="battle-intro hidden"><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption"></div></div>
      <div id="battleLog" class="battle-log"></div><button id="battleContinue" class="primary hidden">Continuer</button>
@@ -461,12 +458,11 @@ function startAmbientMusic(scene='hub'){
   market:{style:'ambient',notes:[440,523.25,659.25,587.33,493.88,440,392,493.88,587.33,659.25,783.99,659.25],chords:[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63]],bass:55,tempo:1750,wave:'sine'},
   dungeons:{style:'ambient',notes:[196,246.94,293.66,261.63,220,196,174.61,220,261.63,293.66,329.63,261.63],chords:[[98,146.83,196],[110,164.81,220],[87.31,130.81,174.61]],bass:43.65,tempo:2250,wave:'sine'},
   daily:{style:'ambient',notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,587.33,659.25,783.99],chords:[[261.63,329.63,392],[220,277.18,329.63],[246.94,293.66,369.99]],bass:65.41,tempo:1450,wave:'sine'},
-  battle:{style:'calmBattle',notes:[196,233.08,261.63,293.66,261.63,233.08,220,196,174.61,220,261.63,233.08],chords:[[98,146.83,196],[87.31,130.81,174],[110,164.81,220]],bass:36.71,tempo:2100,wave:'sine'},
-  boss:{style:'calmBattle',notes:[174.61,196,233.08,261.63,233.08,196,174.61,155.56,174.61,207.65,233.08,196],chords:[[87.31,130.81,174.61],[77.78,116.54,155.56],[98,146.83,196]],bass:32.7,tempo:2450,wave:'sine'},
-  boss:{style:'calmBattle',notes:[196,233.08,261.63,293.66,261.63,233.08,220,196,174.61,220,261.63,233.08],chords:[[98,146.83,196],[87.31,130.81,174.61],[110,164.81,220]],bass:36.71,tempo:2100,wave:'sine'}
+  battle:{style:'calmBattle',notes:[261.63,329.63,392,440,392,329.63,293.66,349.23,392,493.88,440,392],chords:[[130.81,164.81,196],[146.83,174.61,220],[110,146.83,196]],bass:55,tempo:3100,wave:'sine'},
+  boss:{style:'calmBattle',notes:[220,261.63,329.63,392,329.63,293.66,261.63,220,196,246.94,293.66,329.63],chords:[[110,130.81,164.81],[98,123.47,146.83],[130.81,164.81,196]],bass:49,tempo:3400,wave:'sine'}
  };
  const t=tracks[scene]||tracks.hub;bossMood=scene==='boss';
- const master=(scene==='battle'||scene==='boss')?0.34:scene==='hub'?0.42:0.78;
+ const master=(scene==='battle'||scene==='boss')?0.22:scene==='hub'?0.42:0.78;
  // Assise harmonique adaptée à chaque ambiance.
  [t.bass/2,t.bass].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),filter=ctx.createBiquadFilter();o.type=t.style==='orchestral'?'sawtooth':i===0?'triangle':t.wave;o.frequency.value=f;filter.type='lowpass';filter.frequency.value=t.style==='orchestral'?210:t.style==='rock'?380:950;g.gain.value=(i===0?.009:.006)*soundVolume*master;o.connect(filter);filter.connect(g);g.connect(ctx.destination);o.start();musicNodes.push(o)});
  let step=0;
@@ -475,9 +471,9 @@ function startAmbientMusic(scene='hub'){
   const n=t.notes[step%t.notes.length],ch=t.chords[Math.floor(step/3)%t.chords.length];
   if(t.style==='ambient'||t.style==='calmBattle'){
    // Nappes douces et espacées : pas de percussion, pas de sons agressifs.
-   tone(n,t.style==='ambient'?3.8:3.2,'sine',t.style==='ambient'?.024:.019,0);
-   if(step%2===0)ch.forEach((f,j)=>tone(f,5.2,'sine',.012,.12+j*.22));
-   if(step%4===0)tone(n*2,2.4,'sine',.006,.35);
+   tone(n,t.style==='ambient'?3.8:5.2,'sine',t.style==='ambient'?.024:.012,0);
+   if(step%2===0)ch.forEach((f,j)=>tone(f,7.2,'sine',.009,.12+j*.3));
+   if(step%4===0)tone(n*2,3.2,'sine',.004,.45);
   }else if(t.style==='combat'||t.style==='bossCombat'){
    const boss=t.style==='bossCombat';
    tone(n,boss?1.05:.62,'sawtooth',boss?.032:.026,0,-n*.08);
@@ -519,7 +515,7 @@ function startAmbientMusic(scene='hub'){
   step++;
  };
  playNote();musicTimer=setInterval(playNote,t.tempo);
- const labels={title:'Piano fantasy · thème d’ouverture',hub:'Ambiance douce · sanctuaire',boosters:'Chœur spectral · invocation rituelle',collection:'Harpe · galerie des cartes',adventure:'Flûte · voyage',crafting:'Marimba · atelier',market:'Carillon feutré · marché spectral',dungeons:'Échos de pierre · donjons',daily:'Clochettes sereines · rituels quotidiens',battle:'Mélodie apaisée · combat',boss:'Harmonie profonde · boss'};
+ const labels={title:'Piano fantasy · thème d’ouverture',hub:'Ambiance douce · sanctuaire',boosters:'Chœur spectral · invocation rituelle',collection:'Harpe · galerie des cartes',adventure:'Flûte · voyage',crafting:'Marimba · atelier',market:'Carillon feutré · marché spectral',dungeons:'Échos de pierre · donjons',daily:'Clochettes sereines · rituels quotidiens',battle:'Mélodie sereine · combat',boss:'Harmonie douce · boss'};
  $('soundStatus').textContent=labels[scene]||labels.hub;
 }
 function uiSfx(kind='open'){if(!soundEnabled)return;if(kind==='open'){tone(392,.22,'sine',.018,0);tone(587.33,.32,'sine',.014,.08);tone(783.99,.42,'sine',.009,.16)}else if(kind==='buy'||kind==='claim'){tone(523.25,.18,'sine',.035,0);tone(659.25,.24,'sine',.03,.1);tone(783.99,.38,'sine',.024,.2)}else if(kind==='enter'){tone(196,.42,'triangle',.03,0,-55);tone(293.66,.55,'sine',.02,.12);tone(392,.7,'sine',.014,.24)}}
