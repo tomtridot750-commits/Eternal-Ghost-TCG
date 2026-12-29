@@ -977,7 +977,7 @@ function setSoundEnabled(on){soundEnabled=on;$('soundToggle').textContent=on?'�
 
 
 let playerProgress=(()=>{try{const p=JSON.parse(localStorage.getItem('eg_player_progress')||'null');if(p&&Number.isFinite(p.level)&&Number.isFinite(p.xp)){const level=Math.max(1,Math.floor(p.level));return{level,xp:Math.max(0,p.xp),claimedMilestones:Array.isArray(p.claimedMilestones)?p.claimedMilestones.filter(Number.isFinite):Array.from({length:Math.floor(level/5)},(_,i)=>(i+1)*5)}}return{level:1,xp:0,claimedMilestones:[]}}catch(e){return{level:1,xp:0,claimedMilestones:[]}}})();
-function playerXpRequired(level){return 200+(Math.max(1,level)-1)*100}
+function playerXpRequired(level){const n=Math.max(1,Math.floor(Number(level)||1))-1;return 500+n*250}
 function milestoneRarity(level){return({5:'Rare',10:'Épique',15:'Épique',20:'Légendaire',25:'Épique',30:'Légendaire',35:'Légendaire',40:'Mythique',45:'Légendaire',50:'Mythique'})[level]||null}
 function showMilestoneCard(card,level){
  let toast=$('milestoneRewardToast');if(!toast){toast=document.createElement('div');toast.id='milestoneRewardToast';toast.className='milestone-reward-toast';document.body.appendChild(toast)}
