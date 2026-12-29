@@ -1258,7 +1258,7 @@ function showElementEffect(el,kind){if(!el)return;const symbols={fire:'🔥',ice
 function launchCombatStrike(from,to,kind='sword',critical=false){
  if(!from||!to)return;
  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,tx=b.left+b.width/2,ty=b.top+b.height/2,dx=tx-x,dy=ty-y,len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI;
- const beam=document.createElement('i');beam.className='combat-flight '+(critical?'critical ':'')+'flight-'+(kind||'sword');beam.style.left=x+'px';beam.style.top=y+'px';beam.style.width=len+'px';beam.style.transform='rotate('+angle+'deg)';document.body.appendChild(beam);setTimeout(()=>beam.remove(),420);
+ const beam=document.createElement('i');beam.className='combat-flight '+(critical?'critical ':'')+'flight-'+(kind||'sword');beam.style.left=x+'px';beam.style.top=y+'px';beam.style.width=len+'px';beam.style.setProperty('--angle',angle+'deg');beam.style.transform='rotate('+angle+'deg)';document.body.appendChild(beam);setTimeout(()=>beam.remove(),420);
  const ring=document.createElement('i');ring.className='combat-impact-ring '+(critical?'critical ':'')+'impact-'+(kind||'sword');ring.style.left=tx+'px';ring.style.top=ty+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),650);
  const arena=$('battleArena');if(arena){arena.classList.remove('combat-shake');void arena.offsetWidth;arena.classList.add('combat-shake');setTimeout(()=>arena.classList.remove('combat-shake'),360)}
  to.classList.remove('impact-flash');void to.offsetWidth;to.classList.add('impact-flash');setTimeout(()=>to.classList.remove('impact-flash'),430);
