@@ -351,6 +351,28 @@
 .battle-arena>.battle-vs{display:none!important;}
 .battle-arena>#battleEnemy .enemy-unit,.battle-arena>#battleTeam .fighter{width:100%;min-width:0;max-width:none;}
 @media(max-width:559px){.battle-arena>#battleEnemy,.battle-arena>#battleTeam{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 17px}.battle-arena>#battleEnemy:before,.battle-arena>#battleTeam:before{font-size:11px}.battle-side-roster[data-count="3"]>*:nth-child(3){grid-column:auto;width:100%;justify-self:stretch}}
+
+/* Disposition définitive de l'arène : deux rangées verticales distinctes. */
+.battle-arena{display:block!important;grid-template:none!important;}
+.battle-arena>.battle-row{display:block!important;width:100%!important;min-width:0!important;margin:14px 0 20px!important;clear:both!important;}
+.battle-arena>.battle-row .battle-row-title{display:block!important;margin:0 0 10px!important;padding:0 2px 8px!important;border-bottom:1px solid #ffffff35!important;font-size:12px!important;font-weight:900!important;letter-spacing:.18em!important;text-align:left!important;}
+.battle-arena>.battle-enemy-row .battle-row-title{color:#ffb6a5!important;}
+.battle-arena>.battle-team-row .battle-row-title{color:#a9e3b6!important;}
+.battle-arena>.battle-row>#battleEnemy,.battle-arena>.battle-row>#battleTeam{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;width:100%!important;margin:0!important;overflow:visible!important;}
+.battle-arena>.battle-row>#battleEnemy[data-count="2"],.battle-arena>.battle-row>#battleTeam[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+.battle-arena>.battle-row .enemy-unit,.battle-arena>.battle-row .fighter{width:100%!important;min-width:0!important;max-width:none!important;}
+.battle-arena>.battle-vs{display:none!important;}
+@media(max-width:559px){
+ .battle-arena{padding:10px!important;}
+ .battle-arena>.battle-row{margin:12px 0 16px!important;}
+ .battle-arena>.battle-row>#battleEnemy,.battle-arena>.battle-row>#battleTeam{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;padding:0!important;}
+ .battle-arena>.battle-row>#battleEnemy[data-count="2"],.battle-arena>.battle-row>#battleTeam[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .battle-arena>.battle-row .enemy-unit,.battle-arena>.battle-row .fighter{min-height:145px!important;padding:6px 4px!important;}
+ .battle-arena>.battle-row .enemy-art,.battle-arena>.battle-row .fighter-art{height:48px!important;min-height:48px!important;font-size:clamp(23px,7vw,34px)!important;}
+ .battle-arena>.battle-row h3,.battle-arena>.battle-row b{font-size:clamp(9px,2.7vw,12px)!important;min-height:2.5em!important;}
+ .battle-arena>.battle-row small{font-size:9px!important;}
+ .battle-arena>.battle-row .hp-track{height:6px!important;margin:5px 0 2px!important;}
+}
 </style>
 </head>
 <body>
@@ -391,7 +413,7 @@
     <div id="teamSelect" class="hidden"><button id="backFromTeam" class="back" type="button">← Retour aux niveaux</button><h3>Prépare ton équipe</h3><p class="muted">Choisis jusqu’à trois combattants.</p><div id="teamCards" class="team-grid"></div><div class="row" style="gap:10px;flex-wrap:wrap"><button id="startBattle" class="primary" disabled>Lancer le combat</button><button id="cancelBattle" class="small-btn">Annuler</button></div></div>
     <div id="battleArena" class="battle-arena hidden">
      <div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div>
-     <div id="battleEnemy" class="battle-side-roster" data-count="0"></div><div class="battle-vs">VS</div><div id="battleTeam" class="battle-side-roster" data-count="0"></div>
+     <section class="battle-row battle-enemy-row"><h3 class="battle-row-title">ENNEMIS</h3><div id="battleEnemy" class="battle-side-roster" data-count="0"></div></section><section class="battle-row battle-team-row"><h3 class="battle-row-title">TON ÉQUIPE</h3><div id="battleTeam" class="battle-side-roster" data-count="0"></div></section>
      <div id="battleAction" class="battle-action">Le combat va commencer…</div>
      <div id="battleIntro" class="battle-intro hidden"><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption"></div></div>
      <div id="battleLog" class="battle-log"></div><button id="battleContinue" class="primary hidden">Continuer</button>
@@ -652,7 +674,7 @@ function showGolemDungeon(){const catalog=$('dungeonCatalog'),root=$('dungeonLev
  if(info){const n=Number(dungeonShards[info.shardKey]||0),sp=document.createElement('p');sp.textContent='Fragments de '+info.name+' : '+n+'/'+info.needed;tile.appendChild(sp);const craft=document.createElement('button');craft.className='small-btn';craft.textContent=n>=info.needed?'Reconstruire la carte':'Fragments '+n+'/'+info.needed;craft.disabled=n<info.needed||cards.some(c=>c.sourceId==='dungeon:'+info.shardKey);craft.onclick=()=>craftDungeonBoss(level);tile.appendChild(craft)}
  const go=document.createElement('button');go.className='primary';go.textContent=locked?'🔒 Terminer le niveau '+(level-1)+' pour débloquer':'Entrer dans le niveau';go.disabled=locked;go.style.marginTop='9px';go.onclick=()=>{if(go.disabled)return;if(!cards.length){$('dungeonLog').textContent='Ta collection est vide : aucune carte ne peut combattre.';return}prepareDungeonLevel(level)};tile.onclick=(event)=>{if(event.target.closest('button'))return;if(!go.disabled)go.click()};tile.style.cursor=locked?'not-allowed':'pointer';tile.appendChild(go);root.appendChild(tile)});
 }
-function prepareDungeonLevel(level){if(!Number.isInteger(level)||level<1||level>dungeonLevelDefs.length)return;if(!cards.length){cards=[{name:'Ombra',kind:'Esprit errant',art:'👻',atk:300,hp:450,rarity:'Commune',level:1,xp:0,sourceId:'starter:ombra'},{name:'Rochefort',kind:'Golem de pierre',art:'🪨',atk:350,hp:600,rarity:'Commune',level:1,xp:0,sourceId:'starter:rochefort'},{name:'Flamèche',kind:'Salamandre de feu',art:'🔥',atk:350,hp:400,rarity:'Rare',level:1,xp:0,sourceId:'starter:flameche'}];save()}uiSfx('enter');selectedDungeonLevel=level;selectedForestLevel=0;selectedTeam=[];page('adventure');selectedDungeonLevel=level;selectedForestLevel=0;$('zones').classList.add('hidden');$('worldLevelSelect').classList.add('hidden');$('teamSelect').classList.remove('hidden');$('battleArena').classList.add('hidden');$('battleIntro').classList.add('hidden');$('teamSelect').querySelector('h3').textContent='Donjon du Golem · Niveau '+level+' · '+dungeonLevelDefs[level-1].name;$('teamSelect').querySelector('.muted').textContent='Choisis jusqu’à trois cartes pour former ton équipe avant le combat.';renderTeamChoices();$('teamSelect').scrollIntoView({behavior:'smooth',block:'start'})}
+function prepareDungeonLevel(level){if(!Number.isInteger(level)||level<1||level>dungeonLevelDefs.length)return;if(!cards.length){cards=[{name:'Ombra',kind:'Esprit errant',art:'👻',atk:300,hp:450,rarity:'Commune',level:1,xp:0,sourceId:'starter:ombra'},{name:'Rochefort',kind:'Golem de pierre',art:'🪨',atk:350,hp:600,rarity:'Commune',level:1,xp:0,sourceId:'starter:rochefort'},{name:'Flamèche',kind:'Salamandre de feu',art:'🔥',atk:350,hp:400,rarity:'Rare',level:1,xp:0,sourceId:'starter:flameche'}];save()}uiSfx('enter');selectedDungeonLevel=level;selectedForestLevel=0;selectedTeam=selectedTeam.filter(i=>Number.isInteger(i)&&cards[i]).slice(0,3);page('adventure');selectedDungeonLevel=level;selectedForestLevel=0;$('zones').classList.add('hidden');$('worldLevelSelect').classList.add('hidden');$('teamSelect').classList.remove('hidden');$('battleArena').classList.add('hidden');$('battleIntro').classList.add('hidden');$('teamSelect').querySelector('h3').textContent='Donjon du Golem · Niveau '+level+' · '+dungeonLevelDefs[level-1].name;$('teamSelect').querySelector('.muted').textContent='Choisis jusqu’à trois cartes pour former ton équipe avant le combat.';renderTeamChoices();$('teamSelect').scrollIntoView({behavior:'smooth',block:'start'})}
 function dungeonCardRarity(name,level){const d=dungeonLevelDefs[level-1];if(name===d.name)return d.rarity;if(name.includes(d.name))return level>=7?'Épique':d.rarity;if(level>=7)return 'Épique';if(level>=4)return 'Épique';if(level>=2)return 'Rare';return 'Commune'}
 function unlockDungeonCards(waves,level){const unlocked=[];for(const wave of waves)for(const data of wave){const name=data[0],info=dungeonBossInfo[level];if(info&&name===info.name)continue;const sourceId='dungeon:'+name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');if(cards.some(c=>c.sourceId===sourceId||c.name===name&&c.sourceDungeon))continue;const hp=Math.max(380,Math.round(Math.sqrt(Number(data[2])||500)*19)),atk=Math.max(240,Math.round((Number(data[3])||80)*2.4));cards.push({name,kind:'Créature · Donjon des Profondeurs de Pierre',art:data[1]||'🪨',atk,hp,rarity:dungeonCardRarity(name,level),level:1,xp:0,sourceId,sourceDungeon:true,ability:abilityFor(name)});unlocked.push(name)}if(unlocked.length)save();return unlocked}
 function craftDungeonBoss(level){const info=dungeonBossInfo[level];if(!info)return;const n=Number(dungeonShards[info.shardKey]||0);if(n<info.needed||cards.some(c=>c.sourceId==='dungeon:'+info.shardKey))return;dungeonShards[info.shardKey]=n-info.needed;cards.push({name:info.name,kind:'Boss · Donjon des Profondeurs de Pierre',art:info.art,atk:info.atk,hp:info.hp,rarity:info.rarity,level:1,xp:0,sourceId:'dungeon:'+info.shardKey,sourceDungeon:true,ability:abilityFor(info.name)});saveDungeon();renderDungeon();renderEncyclopedia();$('dungeonLog').textContent='✦ '+info.name+' a été reconstruit et ajouté à Mes cartes.'}
@@ -711,7 +733,7 @@ function prepareForestLevel(level){
  const n=Number(level);if(!Number.isInteger(n)||n<1||n>10||!worldLevels[selectedZone]?.[n-1])return;
  selectedDungeonLevel=0;selectedForestLevel=n;
  if(!cards.length){$('adventurelog').textContent='Ta collection est vide. Ouvre un booster avant de partir au combat.';return}
- selectedTeam=[];
+ selectedTeam=selectedTeam.filter(i=>Number.isInteger(i)&&cards[i]).slice(0,3);
  $('zones').classList.add('hidden');$('worldLevelSelect').classList.add('hidden');$('battleArena').classList.add('hidden');$('teamSelect').classList.remove('hidden');
  $('teamSelect').querySelector('h3').textContent='Niveau '+n+' · '+zones[selectedZone].name;$('teamSelect').querySelector('.muted').textContent='Choisis jusqu’à trois cartes pour former ton équipe avant le combat.';renderTeamChoices();$('startBattle').disabled=selectedTeam.length===0;$('teamSelect').scrollIntoView({behavior:'smooth',block:'start'});
 }
