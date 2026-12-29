@@ -141,16 +141,29 @@
 #battleEnemy .enemy-unit .enemy-art{font-size:clamp(35px,6vw,58px)}
 #battleEnemy .enemy-unit h3{font:700 15px Georgia,serif;color:#f1dba9;margin:5px 0}
 #battleEnemy .enemy-unit .hp-track{margin:7px 0}
-.world-level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
-.level-tile{min-height:112px;border:1px solid #514463;border-radius:12px;background:linear-gradient(150deg,#28213b,#151321);padding:12px 6px;text-align:center;transition:.2s}
-.level-tile:not(:disabled):hover{transform:translateY(-3px);border-color:#e9c77e;box-shadow:0 8px 25px #0007}
-.level-tile:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
-.level-tile b{display:block;color:#f1dba9;font:700 21px Georgia,serif;margin-bottom:5px}
-.level-tile span{display:block;font-size:11px;color:#c5b9d8;line-height:1.35}
+.world-level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+.level-tile{min-height:76px;border:1px solid #655579;border-radius:12px;background:linear-gradient(150deg,#302544,#171522);padding:10px 5px;text-align:center;transition:.2s;position:relative}
+.level-tile:not(:disabled):hover{transform:translateY(-2px);border-color:#e9c77e;box-shadow:0 8px 25px #0007}
+.level-tile:disabled{opacity:.28;filter:grayscale(1);cursor:not-allowed;background:#171720;border-style:dashed}
+.level-tile b{display:block;color:#f1dba9;font:700 22px Georgia,serif;margin-bottom:3px}
+.level-tile span{display:block;font-size:10px;color:#c5b9d8;line-height:1.25}
+.level-tile:disabled:after{content:"🔒";position:absolute;right:5px;top:3px;font-size:12px;opacity:.8}
 .level-tile.special{border-color:#b58a54;background:linear-gradient(145deg,#463023,#211725)}
 .level-tile.final{border-color:#a34c5b;background:linear-gradient(145deg,#49202c,#1d1422)}
-.wave-label{color:#d8bf8c;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:8px 0}
-@media(max-width:520px){.world-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.level-details{border:1px solid #79658f;border-radius:12px;background:linear-gradient(135deg,#211c31,#12121d);padding:14px;margin:12px 0;color:#d7d0e3}
+.level-details h3{margin:0 0 7px;color:#f1dba9;font:700 20px Georgia,serif}
+.level-details p{margin:5px 0;font-size:12px;line-height:1.45}
+.level-details .detail-enemies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:8px}
+.level-details .detail-enemy{padding:7px;border:1px solid #514565;border-radius:8px;background:#ffffff08;font-size:11px}
+.level-tile.chosen{outline:2px solid #e9c77e;box-shadow:0 0 16px #e9c77e33}
+.dungeon-level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}
+.dungeon-level-tile{min-height:76px;border:1px solid #655579;border-radius:12px;background:linear-gradient(150deg,#302544,#171522);padding:10px 5px;text-align:center;position:relative}
+.dungeon-level-tile b{display:block;color:#f1dba9;font:700 22px Georgia,serif}
+.dungeon-level-tile small{font-size:10px;color:#c5b9d8}
+.dungeon-level-tile.locked{opacity:.28;filter:grayscale(1);border-style:dashed;background:#171720;cursor:not-allowed}
+.dungeon-level-tile.locked:after{content:"🔒";position:absolute;right:5px;top:3px;font-size:12px}
+.dungeon-level-tile.selected{outline:2px solid #e9c77e}
+@media(max-width:520px){.world-level-grid,.dungeon-level-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.level-tile,.dungeon-level-tile{min-height:64px;padding:8px 2px}.level-tile b,.dungeon-level-tile b{font-size:18px}.level-tile span,.dungeon-level-tile small{font-size:8px}.level-details{padding:11px}}
 
 #packReveal:before{content:"";position:absolute;width:min(72vw,520px);aspect-ratio:1;border:1px solid #d9bd8344;border-radius:50%;box-shadow:0 0 35px #a77cff22,inset 0 0 45px #a77cff22;background:repeating-conic-gradient(from 0deg,#d9bd8318 0deg 2deg,transparent 2deg 18deg);animation:sigilSpin 22s linear infinite;pointer-events:none}
 #packReveal:after{content:"";position:absolute;width:min(48vw,330px);aspect-ratio:1;border:1px dashed #c6a4ff55;border-radius:50%;animation:sigilSpin 35s linear infinite reverse;pointer-events:none}
@@ -782,9 +795,9 @@ function renderDungeon(){
 }
 function showGolemDungeon(){const catalog=$('dungeonCatalog'),root=$('dungeonLevels');catalog.classList.add('hidden');root.classList.remove('hidden');root.innerHTML='';const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← Retour aux donjons';back.onclick=()=>{root.classList.add('hidden');catalog.classList.remove('hidden')};root.appendChild(back);
  const storedProgress=Number(dungeonProgress),winsProgress=Object.keys(dungeonWins||{}).reduce((max,key)=>Number(dungeonWins[key])>0?Math.max(max,Number(key)||0):max,0),unlockedThrough=Math.max(Number.isFinite(storedProgress)?storedProgress:0,winsProgress);
- dungeonLevelDefs.forEach((d,i)=>{const level=i+1,attempts=Number(dungeonAttempts[level]||0),winsHere=Number(dungeonWins[level]||0),locked=level>unlockedThrough+1,info=dungeonBossInfo[level],tile=document.createElement('article');tile.className='card dungeon-level-card'+(locked?' dungeon-level-locked':' dungeon-level-unlocked');const h=document.createElement('h3');h.textContent='Niveau '+level+' · '+d.name;tile.appendChild(h);const tag=document.createElement('span');tag.className='rarity';tag.textContent=d.rarity;tile.appendChild(tag);const p=document.createElement('p');p.textContent=level===5?'☠ Grand boss de palier · trois vagues.':level===10?'👑 Boss ultime du donjon · trois vagues.':'⚔ Trois vagues · créatures et boss renforcés.';tile.appendChild(p);const stat=document.createElement('p');stat.textContent='Tentatives : '+attempts+' · Victoires : '+winsHere;tile.appendChild(stat);
- if(info){const n=Number(dungeonShards[info.shardKey]||0),sp=document.createElement('p');sp.textContent='Fragments de '+info.name+' : '+n+'/'+info.needed;tile.appendChild(sp);const craft=document.createElement('button');craft.className='small-btn';craft.textContent=n>=info.needed?'Reconstruire la carte':'Fragments '+n+'/'+info.needed;craft.disabled=n<info.needed||cards.some(c=>c.sourceId==='dungeon:'+info.shardKey);craft.onclick=()=>craftDungeonBoss(level);tile.appendChild(craft)}
- const go=document.createElement('button');go.className='primary';go.textContent=locked?'🔒 Terminer le niveau '+(level-1)+' pour débloquer':'Entrer dans le niveau';go.disabled=locked;go.style.marginTop='9px';go.onclick=()=>{if(go.disabled)return;if(!cards.length){$('dungeonLog').textContent='Ta collection est vide : aucune carte ne peut combattre.';return}prepareDungeonLevel(level)};tile.onclick=(event)=>{if(event.target.closest('button'))return;if(!go.disabled)go.click()};tile.style.cursor=locked?'not-allowed':'pointer';tile.appendChild(go);root.appendChild(tile)});
+ const grid=document.createElement('div');grid.className='dungeon-level-grid';root.appendChild(grid);const details=document.createElement('div');details.className='level-details';details.innerHTML='<h3>Choisis un niveau</h3><p>Les statistiques, tentatives et récompenses apparaîtront ici.</p>';root.appendChild(details);
+ dungeonLevelDefs.forEach((d,i)=>{const level=i+1,attempts=Number(dungeonAttempts[level]||0),winsHere=Number(dungeonWins[level]||0),locked=level>unlockedThrough+1,info=dungeonBossInfo[level],tile=document.createElement('button');tile.type='button';tile.className='dungeon-level-tile'+(locked?' locked':'');tile.disabled=locked;tile.innerHTML='<b>'+level+'</b><small>'+(level===5?'GRAND BOSS':level===10?'BOSS ULTIME':'NIVEAU')+'</small>';
+ if(!locked)tile.onclick=()=>{grid.querySelectorAll('.dungeon-level-tile').forEach(x=>x.classList.remove('selected'));tile.classList.add('selected');const waves=dungeonWaves(level,1),enemies=waves.flat().map(e=>'<div class="detail-enemy">'+e[1]+' '+e[0]+'<br>PV '+e[2]+' · ATQ '+e[3]+'</div>').join('');details.innerHTML='<h3>Niveau '+level+' · '+d.name+'</h3><p>Rareté : '+d.rarity+' · Tentatives : '+attempts+' · Victoires : '+winsHere+'</p><p>Difficulté actuelle : +'+Math.max(0,attempts-1)*10+' % · 3 vagues</p><div class="detail-enemies">'+enemies+'</div>'+(info?'<p>Fragments de '+info.name+' : '+Number(dungeonShards[info.shardKey]||0)+'/'+info.needed+'</p>':'')+'<button class="primary" type="button" id="enterDungeonLevel">Choisir mes personnages</button>';details.querySelector('#enterDungeonLevel').onclick=()=>prepareDungeonLevel(level)};grid.appendChild(tile)});
 }
 function prepareDungeonLevel(level){if(!Number.isInteger(level)||level<1||level>dungeonLevelDefs.length)return;if(!cards.length){cards=[{name:'Ombra',kind:'Esprit errant',art:'👻',atk:300,hp:450,rarity:'Commune',level:1,xp:0,sourceId:'starter:ombra'},{name:'Rochefort',kind:'Golem de pierre',art:'🪨',atk:350,hp:600,rarity:'Commune',level:1,xp:0,sourceId:'starter:rochefort'},{name:'Flamèche',kind:'Salamandre de feu',art:'🔥',atk:350,hp:400,rarity:'Rare',level:1,xp:0,sourceId:'starter:flameche'}];save()}uiSfx('enter');selectedDungeonLevel=level;selectedForestLevel=0;selectedTeam=selectedTeam.filter(i=>Number.isInteger(i)&&cards[i]).slice(0,3);page('adventure');selectedDungeonLevel=level;selectedForestLevel=0;$('zones').classList.add('hidden');$('worldLevelSelect').classList.add('hidden');$('teamSelect').classList.remove('hidden');$('battleArena').classList.add('hidden');$('battleIntro').classList.add('hidden');$('teamSelect').querySelector('h3').textContent='Donjon du Golem · Niveau '+level+' · '+dungeonLevelDefs[level-1].name;$('teamSelect').querySelector('.muted').textContent='Choisis jusqu’à trois cartes pour former ton équipe avant le combat.';renderTeamChoices();$('teamSelect').scrollIntoView({behavior:'smooth',block:'start'})}
 function dungeonCardRarity(name,level){const d=dungeonLevelDefs[level-1];if(name===d.name)return d.rarity;if(name.includes(d.name))return level>=7?'Épique':d.rarity;if(level>=7)return 'Épique';if(level>=4)return 'Épique';if(level>=2)return 'Rare';return 'Commune'}
@@ -819,22 +832,12 @@ function renderZones(){
 function showForestLevels(){
  if(!Array.isArray(worldLevels[selectedZone])||worldLevels[selectedZone].length!==10){$('adventurelog').textContent='Impossible de charger les niveaux de ce monde. Recharge la page et réessaie.';return}
  $('zones').classList.add('hidden');$('worldLevelSelect').classList.remove('hidden');
- $('worldEyebrow').textContent='MONDE '+(selectedZone+1);
- $('worldName').textContent=zones[selectedZone].name;
- $('worldDescription').textContent=worldDescriptions[selectedZone];
+ $('worldEyebrow').textContent='MONDE '+(selectedZone+1);$('worldName').textContent=zones[selectedZone].name;$('worldDescription').textContent=worldDescriptions[selectedZone];
  const grid=$('forestLevelGrid')||$('worldLevels');if(!grid)throw new Error('Grille des niveaux du monde introuvable');grid.innerHTML='';
- const progress=worldProgress[selectedZone]||0,levels=worldLevels[selectedZone];
- levels.forEach(item=>{
-  const b=document.createElement('button');
-  b.className='level-tile'+(item.miniBoss?' special':'')+(item.boss?' final':'');
-  b.disabled=item.level>progress+1;
-  b.innerHTML='<b></b><span></span>';
-  b.querySelector('b').textContent='NIVEAU '+item.level;
-  b.querySelector('span').textContent=item.boss?'👑 BOSS DU MONDE':item.miniBoss?'☠ MINI-BOSS':'⚔ 3 vagues';
-  if(item.level<=progress)b.querySelector('span').textContent+=' · TERMINÉ';
-  b.onclick=()=>prepareForestLevel(item.level);
-  grid.appendChild(b);
- });
+ let details=$('forestLevelDetails');if(!details){details=document.createElement('div');details.id='forestLevelDetails';details.className='level-details';grid.before(details)}
+ const progress=worldProgress[selectedZone]||0,levels=worldLevels[selectedZone],winsHere=JSON.parse(localStorage.getItem('eg_world_level_wins')||'{}');
+ details.innerHTML='<h3>Choisis un niveau</h3><p>Les détails du niveau, les ennemis et tes victoires apparaîtront ici.</p>';
+ levels.forEach(item=>{const locked=item.level>progress+1,b=document.createElement('button');b.type='button';b.className='level-tile'+(item.miniBoss?' special':'')+(item.boss?' final':'');b.disabled=locked;b.innerHTML='<b>'+item.level+'</b><span>'+(item.boss?'BOSS':item.miniBoss?'MINI-BOSS':'3 VAGUES')+'</span>';if(!locked)b.onclick=()=>{grid.querySelectorAll('.level-tile').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');const enemyList=item.waves.flat().map(e=>'<div class="detail-enemy">'+e[1]+' '+e[0]+'<br>PV '+e[2]+' · ATQ '+e[3]+'</div>').join('');details.innerHTML='<h3>Niveau '+item.level+(item.boss?' · Boss':item.miniBoss?' · Mini-boss':'')+'</h3><p>Victoires : '+Number(winsHere[selectedZone+':'+item.level]||0)+' · Progression : '+(item.level<=progress?'Terminé':'Disponible')+'</p><p>3 vagues · '+item.waves.reduce((n,w)=>n+w.length,0)+' apparitions ennemies au total.</p><div class="detail-enemies">'+enemyList+'</div><button class="primary" type="button" id="enterForestLevel">Choisir mes personnages</button>';details.querySelector('#enterForestLevel').onclick=()=>prepareForestLevel(item.level)};grid.appendChild(b)});
 }
 $('backToWorlds').onclick=()=>{$('worldLevelSelect').classList.add('hidden');$('zones').classList.remove('hidden');selectedForestLevel=0;selectedDungeonLevel=0;$('teamSelect').classList.add('hidden');$('battleArena').classList.add('hidden')};
 $('backToDungeonCatalog').onclick=()=>{ $('dungeonLevels').classList.add('hidden');$('dungeonCatalog').classList.remove('hidden'); };
@@ -867,7 +870,7 @@ async function runForestLevel(){
   if(!won){awardCombatXP(team,15);$('battleRound').textContent='Défaite';$('battleAction').textContent='💀 ÉQUIPE VAINCUE · +15 XP pour chaque carte';stopBattleMusic();$('defeatOverlay').classList.add('show');$('defeatOverlay').setAttribute('aria-hidden','false');battleSfx('defeat');battleBusy=false;await wait(2800);$('defeatOverlay').classList.remove('show');$('defeatOverlay').setAttribute('aria-hidden','true');returnToZones();return}
   const newEnemyCards=unlockEnemyCards(level.waves[w]);addDailyProgress('kills',level.waves[w].length);awardCombatXP(team,40);$('battleAction').textContent='🏆 Vague '+(w+1)+' remportée · +40 XP par carte'+(newEnemyCards.length?' · '+newEnemyCards.length+' nouvelle(s) carte(s) ennemie(s) débloquée(s) !':'');await wait(850)
  }
- stopBattleMusic();addDailyProgress('wins');worldProgress[zoneIndex]=Math.max(worldProgress[zoneIndex]||0,level.level);localStorage.setItem('eg_world_progress',JSON.stringify(worldProgress));forestProgress=worldProgress[0]||0;localStorage.setItem('eg_forest_progress',String(forestProgress));
+ stopBattleMusic();addDailyProgress('wins');const levelWins=JSON.parse(localStorage.getItem('eg_world_level_wins')||'{}');levelWins[zoneIndex+':'+level.level]=Number(levelWins[zoneIndex+':'+level.level]||0)+1;localStorage.setItem('eg_world_level_wins',JSON.stringify(levelWins));worldProgress[zoneIndex]=Math.max(worldProgress[zoneIndex]||0,level.level);localStorage.setItem('eg_world_progress',JSON.stringify(worldProgress));forestProgress=worldProgress[0]||0;localStorage.setItem('eg_forest_progress',String(forestProgress));
  fragments+=level.boss?30:level.miniBoss?20:15;save();$('battleRound').textContent='Niveau terminé';$('battleAction').textContent='👑 NIVEAU '+level.level+' TERMINÉ !';
  if(level.boss){wins[zoneIndex]=(wins[zoneIndex]||0)+1;const reward=grantZoneLoot();save();battleSfx('victory');showVictoryRewards(reward)}
  else{$('battleAction').textContent='✨ Niveau '+level.level+' terminé · +'+(level.miniBoss?20:15)+' fragments';battleSfx('victory');await wait(1800);returnToZones()}
