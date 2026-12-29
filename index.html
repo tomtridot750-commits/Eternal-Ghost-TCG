@@ -1287,7 +1287,7 @@ function cardArtSvg(item){
 }
 function cardArtHTML(item,cls){
  const label=String(item.name||'Illustration').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
- const portraits={'Kaelthar':'kaelthar.jpg','Serya la Mage':'serya-la-mage.jpg','Draek l’Assassin':'draek-lassassin.jpg','Elthys le Paladin':'elthys-le-paladin.jpg','Varrik le Ranger':'varrik-le-ranger.jpg','Torvik le Berserker':'torvik-le-berserker.jpg','Nyssa l’Exploratrice':'nyssa-lexploratrice.jpg','Arkan le Tacticien':'arkan-le-tacticien.jpg','Lunara l’Inquisitrice':'lunara-linquisitrice.jpg','Dame Edria':'dame-edria.jpg','Valdrik le Chasseur':'valdrik-le-chasseur.jpg'};
+ const portraits={};
  const d=(String(item.name||'')+' '+String(item.kind||'')).toLocaleLowerCase('fr');
  const portrait=portraits[item.name];
  const src=portrait?'assets/cards/'+portrait:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
@@ -1342,6 +1342,21 @@ function cardArtVariantSvg(item,d){
   b+='<path d="M90 445Q20 340 145 275T345 285Q530 305 470 150Q445 65 535 65" fill="none" stroke="#1b2628" stroke-width="'+(boss?125:88)+'" stroke-linecap="round"/><path d="M90 445Q20 340 145 275T345 285Q530 305 470 150Q445 65 535 65" fill="none" stroke="'+scale+'" stroke-width="'+(boss?92:62)+'" stroke-linecap="round"/><path d="M480 90q-10 -90 85 -70l45 60 -40 70 -65 -5Z" fill="'+scale+'" stroke="#202a2d" stroke-width="13"/><path d="M535 70l45 5" stroke="'+accent2+'" stroke-width="12" stroke-linecap="round"/><path d="M560 130l-15 35 20 -8" fill="#e9d8b6"/><path d="M515 28l-15 -45 45 25 30 -40 5 55" fill="'+accent2+'" stroke="#252a2a" stroke-width="9"/><circle cx="560" cy="45" r="10" fill="#ffdb72"/><path d="M575 120l30 35 -38 -5" fill="#d6b79a"/>';
   for(let j=0;j<8;j++)b+='<path d="M'+(110+j*48)+' '+(350-Math.sin(j)*32)+'l-14 -38 34 18" fill="'+accent2+'" stroke="#25302d" stroke-width="5"/>';
   bg='#111a19';accent=accent2;
+ }else if(/kaelthar|serya|draek|elthys|varrik|torvik|nyssa|arkan|lunara|edria|valdrik|mira[eë]l|mage|assassin|paladin|ranger|berserker|sorci[eè]re|exploratrice|tacticien|inquisitrice|chasseur|guerrier|chevalier/.test(d)){
+  const mage=/serya|mage|sorci[eè]re|lunara/.test(n),assassin=/draek|assassin/.test(n),paladin=/elthys|paladin|edria|inquisitrice/.test(n),ranger=/varrik|nyssa|valdrik|ranger|exploratrice|chasseur/.test(n),berserker=/torvik|berserker/.test(n),tactician=/arkan|tacticien/.test(n);
+  const cloth=mage?'#34275c':assassin?'#252638':paladin?'#6c4a31':ranger?'#344b38':berserker?'#63352e':tactician?'#3b4056':'#493447';
+  const trim=mage?'#b9a0ff':assassin?'#8e9ba9':paladin?'#e7c779':ranger?'#a7b879':berserker?'#d18a61':tactician?'#9fb5d0':'#c6a4b8';
+  const hair=paladin?'#d8c49c':assassin?'#24212a':ranger?'#76513a':berserker?'#8b4c32':'#342738';
+  bg=mage?'#17152a':assassin?'#10131e':paladin?'#211a19':ranger?'#142019':'#17131d';accent=trim;
+  b+='<path d="M225 475l18 -105 38 -65h78l38 65 18 105Z" fill="'+cloth+'" stroke="#17151d" stroke-width="16"/><path d="M280 325l40 45 40 -45 30 150H250Z" fill="'+trim+'" opacity=".65" stroke="#1b1921" stroke-width="9"/><path d="M285 250h70l18 80 -53 55 -53 -55Z" fill="#b77e61" stroke="#2b2023" stroke-width="10"/><path d="M255 145q10 -95 65 -95t65 95l-12 105 -53 45 -53 -45Z" fill="#c99573" stroke="#29232b" stroke-width="12"/><path d="M255 145q-18 -92 65 -108 90 5 75 110l-24 -42 -20 -35 -48 32 -35 -18Z" fill="'+hair+'" stroke="#211d25" stroke-width="12"/><path d="M270 180l35 8m30 0l35 -8" stroke="#281d22" stroke-width="9" stroke-linecap="round"/><path d="M285 182l15 5m40 0l15 -5" stroke="'+(mage?'#b9a0ff':paladin?'#f5d98d':'#e5c28a')+'" stroke-width="8" stroke-linecap="round"/><path d="M300 230q20 16 40 0" fill="none" stroke="#70483f" stroke-width="7"/><path d="M250 290l-65 65 25 100 60 -55m120 -110l65 65 -25 100 -60 -55" fill="'+cloth+'" stroke="'+trim+'" stroke-width="14"/>';
+  if(mage)b+='<path d="M210 420L175 80" stroke="#8b6845" stroke-width="13"/><path d="M175 65q-55 45 0 90q55 -45 0 -90Z" fill="#9e7bdb" stroke="#e0cfff" stroke-width="9"/><circle cx="175" cy="110" r="13" fill="#f3e7ff"/><path d="M420 150q65 -55 85 10q-20 65 -85 20" fill="#8d75c8" opacity=".8"/>';
+  else if(assassin)b+='<path d="M245 130l-55 -70 90 32 40 -70 45 70 85 -32 -55 70" fill="#242a37" stroke="'+trim+'" stroke-width="10"/><path d="M420 300l105 150" stroke="#9ba8b5" stroke-width="13"/><path d="M520 440l45 45 -60 -12Z" fill="#d4dce0"/><path d="M205 300l-60 105" stroke="#9ba8b5" stroke-width="12"/>';
+  else if(paladin)b+='<path d="M320 300V75m-75 80h150" stroke="#d9c18a" stroke-width="16"/><path d="M320 45l-25 45 25 35 25 -35Z" fill="#f6e2a4" stroke="#8b6a42" stroke-width="8"/><path d="M220 310l100 40 100 -40 35 125H185Z" fill="#7c5a36" stroke="#e3c77f" stroke-width="12"/><path d="M265 350l55 70 55 -70" fill="none" stroke="#f1d99b" stroke-width="10"/>';
+  else if(ranger)b+='<path d="M470 95q130 140 0 300q-130 -150 0 -300Z" fill="none" stroke="#b48b55" stroke-width="15"/><path d="M470 95v300" stroke="#dfc89a" stroke-width="5"/><path d="M185 350l-60 95" stroke="#8b6845" stroke-width="12"/><path d="M135 430l-10 35 30 -20Z" fill="#c6c8c0"/>';
+  else if(berserker)b+='<path d="M180 115l-85 -75 35 130m330 -55l85 -75 -35 130" fill="none" stroke="#8b4c32" stroke-width="24"/><path d="M460 250l105 160" stroke="#785039" stroke-width="23"/><path d="M540 360l75 45 -55 70 -55 -55Z" fill="#9da3a3" stroke="#30323a" stroke-width="12"/>';
+  else if(tactician)b+='<path d="M245 120l75 -80 75 80" fill="none" stroke="#9fb5d0" stroke-width="13"/><path d="M430 300l105 95m-120 -70l-95 110" stroke="#c5b88e" stroke-width="12"/><circle cx="480" cy="315" r="28" fill="#9fb5d0" opacity=".8"/>';
+  else b+='<path d="M210 330l-65 105m285 -105l65 105" stroke="'+trim+'" stroke-width="14"/><path d="M320 340l-40 80h80Z" fill="'+trim+'"/>';
+  b+='<path d="M250 295l70 28 70 -28" fill="none" stroke="'+trim+'" stroke-width="12"/><path d="M260 470h120" stroke="#e5d6b7" stroke-opacity=".35" stroke-width="5"/>';
  }else return cardArtSvg(item);
  return svg(b,bg,accent);
 }
