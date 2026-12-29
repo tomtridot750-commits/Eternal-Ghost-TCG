@@ -338,6 +338,23 @@
    <article class="card"><div class="card-art">🔥</div><span class="rarity">Mythique</span><h3>Booster démoniaque</h3><p>500 fragments · 5 cartes</p><button class="primary" onclick="openPack('Démoniaque',500,[25,40,28,6,1])">Ouvrir le booster</button></article>
   </div><div id="packlog" class="log" aria-live="polite"></div><div id="packresult" class="result hidden"></div></div></section>
   <section id="collection" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Tes trésors</div><h2>Mes cartes</h2><p class="muted">Toutes les cartes que tu possèdes, leurs niveaux et leurs améliorations.</p><div id="collectioncards" class="cards"></div><div id="collectionlog" class="log"></div></div></section><section id="encyclopedia" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le registre des royaumes</div><h2>Encyclopédie</h2><p class="muted">Toutes les cartes connues d’Eternal Ghost TCG. Les silhouettes verrouillées restent à découvrir.</p><div id="encyclopediaProgress" class="encyclopedia-progress"></div><div id="encyclopediaContent"></div></div></section>
+  <section id="adventure" class="page">
+   <button class="back" data-page="hub">← Retour au sanctuaire</button>
+   <div class="panel">
+    <div class="eyebrow">Les royaumes oubliés</div><h2>Aventure</h2>
+    <div id="zones" class="cards"></div>
+    <div id="worldLevelSelect" class="hidden"><div class="eyebrow" id="worldEyebrow"></div><h2 id="worldName"></h2><p id="worldDescription" class="muted"></p><div id="worldLevels" class="cards"></div></div>
+    <div id="teamSelect" class="hidden"><h3>Prépare ton équipe</h3><p class="muted">Choisis jusqu’à trois combattants.</p><div id="teamCards" class="team-grid"></div><div class="row" style="gap:10px;flex-wrap:wrap"><button id="startBattle" class="primary" disabled>Lancer le combat</button><button id="cancelBattle" class="small-btn">Annuler</button></div></div>
+    <div id="battleArena" class="battle-arena hidden">
+     <div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div>
+     <div id="battleEnemy" class="battle-side-roster" data-count="0"></div><div class="battle-vs">VS</div><div id="battleTeam" class="battle-side-roster" data-count="0"></div>
+     <div id="battleAction" class="battle-action">Le combat va commencer…</div>
+     <div id="battleIntro" class="battle-intro hidden"><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption"></div></div>
+     <div id="battleLog" class="battle-log"></div><button id="battleContinue" class="primary hidden">Continuer</button>
+    </div>
+    <div id="adventurelog" class="log"></div>
+   </div>
+  </section>
   <section id="crafting" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Le savoir des anciens</div><h2>Atelier de fabrication</h2><p class="muted">Utilise les matériaux récupérés pendant tes victoires pour fabriquer des fragments ou reconstituer les cartes des boss.</p><div id="craftInventory" class="craft-inventory"></div><h3>Recettes de fabrication</h3><div id="craftRecipes" class="craft-recipes"></div><div id="craftLog" class="log" aria-live="polite"></div></div></section>
 <section id="dungeons" class="page"><button class="back" data-page="hub">← Retour au sanctuaire</button><div class="panel"><div class="eyebrow">Un monde séparé de l’histoire</div><h2>Donjons oubliés</h2><div id="dungeonCatalog" class="cards"></div><div id="dungeonLevels" class="cards hidden"></div><div id="dungeonLog" class="log"></div></div></section>
  </main>
