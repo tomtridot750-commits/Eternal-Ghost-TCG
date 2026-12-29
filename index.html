@@ -627,6 +627,35 @@
 @media(max-width:560px){.page{padding-bottom:24px}.page-hero{min-height:130px;gap:13px;padding:17px 15px;margin-bottom:15px;border-radius:16px}.page-hero-icon{flex-basis:58px;width:58px;height:58px;font-size:31px;border-radius:16px}.page-hero h1{font-size:27px}.page-hero p{font-size:12px;max-width:100%}.page-hero .hero-mark{right:5px;font-size:75px;opacity:.7}.page:after{font-size:25px;top:125px}}
 @media(prefers-reduced-motion:reduce){.page .card:hover,.page .zone:hover{transform:none}}
 
+
+/* Cartes de royaumes : un paysage distinct pour chaque monde */
+#zones.world-zone-grid{grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
+#zones .world-card{display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:0;border:1px solid #78638b;border-radius:18px;background:#171625;box-shadow:0 15px 34px #0006;transition:transform .22s,border-color .22s,box-shadow .22s}
+#zones .world-card:hover{transform:translateY(-5px);border-color:#e4c47f;box-shadow:0 20px 42px #0008}
+.world-art{height:172px;position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #ffffff20}
+.world-art:before,.world-art:after{content:"";position:absolute;inset:0;pointer-events:none}
+.world-art:before{background:radial-gradient(circle at 50% 65%,#ffffff25,transparent 42%),linear-gradient(180deg,transparent 45%,#090a13bb)}
+.world-art:after{inset:15px;border:1px solid #ffffff20;border-radius:50%;transform:scaleX(1.35)}
+.world-art-icon{position:relative;z-index:1;font-size:86px;filter:drop-shadow(0 10px 18px #0009);animation:worldFloat 5s ease-in-out infinite}
+.world-art-rune{position:absolute;z-index:1;top:13px;left:17px;color:#fff9;font-size:19px}
+.world-art-number{position:absolute;z-index:1;right:15px;bottom:7px;font:700 40px Georgia,serif;color:#ffffff35}
+.world-card-copy{padding:17px 18px 19px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.world-card-copy .eyebrow{margin-bottom:7px}
+.world-card-copy h3{font:700 23px Georgia,serif;color:#f4dfb5;margin:0 0 7px}
+.world-subtitle{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#d4bd8c;margin-bottom:9px}
+.world-card-copy p{font-size:12px;line-height:1.55;color:#c3bdce;margin:0 0 16px;flex:1}
+.world-card-copy button{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.world-forest .world-art{background:radial-gradient(ellipse at 50% 100%,#7ba85a66,transparent 58%),linear-gradient(145deg,#193c2d,#0c1719 75%)}
+.world-ruins .world-art{background:radial-gradient(ellipse at 50% 90%,#b58a5b66,transparent 55%),linear-gradient(145deg,#51402e,#171722 78%)}
+.world-ashes .world-art{background:radial-gradient(ellipse at 50% 100%,#ff6a2c77,transparent 56%),linear-gradient(145deg,#6a2a1c,#1c1019 78%)}
+.world-frost .world-art{background:radial-gradient(ellipse at 50% 100%,#9ddfff66,transparent 58%),linear-gradient(145deg,#31516b,#111c2c 78%)}
+.world-throne .world-art{background:radial-gradient(ellipse at 50% 75%,#c4a0ff66,transparent 56%),linear-gradient(145deg,#3b2a57,#11111f 78%)}
+#battleArena.hidden{display:none!important}
+#battleAction:empty{display:none!important}
+@keyframes worldFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:560px){#zones.world-zone-grid{grid-template-columns:1fr;gap:12px}.world-art{height:128px}.world-art-icon{font-size:68px}.world-card-copy{padding:14px}.world-card-copy h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.world-art-icon{animation:none}}
+
 </style>
 </head>
 <body>
@@ -690,7 +719,7 @@
     <div id="battleArena" class="battle-arena hidden">
      <div class="battle-top"><span id="battleZone"></span><span id="battleRound"></span></div>
      <section class="battle-row battle-enemy-row"><div id="battleEnemy" class="battle-side-roster" data-count="0"></div></section><section class="battle-row battle-team-row"><div id="battleTeam" class="battle-side-roster" data-count="0"></div></section>
-     <div id="battleAction" class="battle-action">Le combat va commencer…</div>
+     <div id="battleAction" class="battle-action"></div>
      <div id="battleIntro" class="battle-intro hidden"><div class="intro-art"></div><div class="intro-name"></div><div class="intro-caption"></div></div>
      <div id="battleLog" class="battle-log"></div><button id="battleContinue" class="primary hidden">Continuer</button>
     </div>
@@ -1024,17 +1053,27 @@ async function runDungeonLevel(){
  $('battleRound').textContent='Niveau terminé';$('battleAction').textContent='👑 DONJON TERMINÉ · +'+coins+' pièces spectrales'+(info?' · +'+shardGain+' fragments de '+info.name:'');$('victorySubtitle').textContent=info?'Le boss '+info.name+' est vaincu.':'Niveau '+level+' des Profondeurs de Pierre terminé.';$('victoryRewards').innerHTML='<div>🪙 +'+coins+' pièces spectrales</div>'+(info?'<div>🧩 +'+shardGain+' fragments de '+info.name+' ('+dungeonShards[info.shardKey]+'/'+info.needed+')</div>':'')+'<div>⚔ Tentative '+attempt+' · difficulté +'+Math.round((multiplier-1)*100)+' %</div>';$('victoryOverlay').classList.add('show');$('victoryOverlay').setAttribute('aria-hidden','false');battleSfx('victory');battleBusy=false;
 }
 function renderZones(){
- const el=$('zones');
+ const el=$('zones');el.classList.add('world-zone-grid');
  /* Réinitialise uniquement l'affichage de navigation, jamais la progression. */
  el.innerHTML='';el.classList.remove('hidden');
  $('worldLevelSelect').classList.add('hidden');$('teamSelect').classList.add('hidden');$('battleArena').classList.add('hidden');
  selectedForestLevel=0;selectedDungeonLevel=0;
+ const worldArt=[
+  {icon:'🌲',sub:'Bois hantés · Racines maudites',desc:'Une forêt ancienne où les arbres murmurent et les ombres traquent les voyageurs.',theme:'forest'},
+  {icon:'🐍',sub:'Temples brisés · Serpents enfouis',desc:'Des ruines oubliées, gardées par des prédateurs tapis sous la pierre.',theme:'ruins'},
+  {icon:'🔥',sub:'Terres calcinées · Cendres vivantes',desc:'Un royaume consumé par les flammes où rôdent les créatures des braises.',theme:'ashes'},
+  {icon:'❄️',sub:'Glaciers éternels · Souffle du givre',desc:'Un désert de glace silencieux, peuplé de spectres et de colosses gelés.',theme:'frost'},
+  {icon:'👑',sub:'Citadelle astrale · Dernier trône',desc:'Au-delà du monde connu, le souverain éternel attend les plus valeureux.',theme:'throne'}
+ ];
  zones.forEach((z,i)=>{
-  const d=document.createElement('div');d.className='zone world-choice';
-  d.innerHTML='<div class="eyebrow"></div><h3></h3><button class="primary"></button>';
-  d.querySelector('.eyebrow').textContent='MONDE '+(i+1);
+  const art=worldArt[i],d=document.createElement('article');d.className='zone world-choice world-card world-'+art.theme;
+  d.innerHTML='<div class="world-art"><span class="world-art-rune">✦</span><span class="world-art-icon"></span><span class="world-art-number"></span></div><div class="world-card-copy"><div class="eyebrow"></div><h3></h3><div class="world-subtitle"></div><p></p><button class="primary" type="button">Explorer le royaume <span aria-hidden="true">→</span></button></div>';
+  d.querySelector('.world-art-icon').textContent=art.icon;
+  d.querySelector('.world-art-number').textContent='0'+(i+1);
+  d.querySelector('.eyebrow').textContent='ROYAUME '+(i+1);
   d.querySelector('h3').textContent=z.name;
-  d.querySelector('button').textContent='Découvrir ce monde →';
+  d.querySelector('.world-subtitle').textContent=art.sub;
+  d.querySelector('p').textContent=art.desc;
   d.querySelector('button').onclick=()=>{selectedZone=i;showForestLevels()};
   el.appendChild(d);
  });
