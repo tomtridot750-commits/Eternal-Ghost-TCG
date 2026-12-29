@@ -748,6 +748,15 @@
 @keyframes arenaImpact{0%,100%{transform:translate3d(0,0,0)}20%{transform:translate3d(-4px,2px,0)}45%{transform:translate3d(4px,-2px,0)}70%{transform:translate3d(-2px,1px,0)}}
 @media(prefers-reduced-motion:reduce){.combat-flight,.combat-impact-ring,.battle-arena.combat-shake,.fighter.ally-attack .fighter-art,.enemy-unit.enemy-attack .enemy-art{animation:none!important}.enemy-unit,.fighter{transform:none}}
 
+
+/* Ajustement final des contrôles compacts dans l’en-tête */
+#game .topbar .player-progress{flex:0 1 205px;min-width:125px;max-width:205px;padding:5px 8px}
+#game .topbar .player-progress-top{gap:5px;font-size:9px}
+#game .topbar .player-progress-top b{font-size:13px}
+#game .topbar .player-xp-label{font-size:8px}
+#game .topbar .player-xp-track{height:5px;margin:4px 0 3px}
+#game .topbar .player-next-unlock{font-size:8px}
+@media(max-width:680px){#game .topbar .player-progress{order:3;flex:0 1 100%;max-width:100%;padding:4px 7px}#game .topbar .player-progress-top{font-size:9px}#game .topbar .player-xp-track{height:5px;margin:3px 0}}
 </style>
 </head>
 <body>
