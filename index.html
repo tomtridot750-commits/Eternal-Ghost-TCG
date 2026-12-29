@@ -556,24 +556,69 @@
 @keyframes haloPulse{50%{transform:scale(1.045);opacity:.7}}@keyframes runeTurn{to{transform:rotate(360deg)}}@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes relicFloat{50%{transform:translateY(-18px) rotate(12deg);opacity:.9}}@keyframes buttonBreathe{50%{box-shadow:0 0 0 1px #f6dfaa,0 0 0 9px #e9c77e08,0 14px 48px #d2a45a58}}@keyframes mistShift{to{transform:translateY(-45px)}} 
 @media(max-width:600px){.title-screen{padding:55px 18px 88px}.title-content{padding:8px 0}.title-kicker{font-size:8px;letter-spacing:.22em}.sigil-wrap{margin:24px auto 12px}.game-title{font-size:clamp(34px,10vw,54px);letter-spacing:.07em}.game-title span{font-size:9px;letter-spacing:.38em}.title-intro{font-size:12px;max-width:340px;padding:0 7px;margin-bottom:24px}.play-btn{min-width:min(340px,94vw);padding:17px 12px;font-size:10px;letter-spacing:.1em}.title-bottom{bottom:18px;gap:8px;font-size:7px;letter-spacing:.1em}.title-ruins{bottom:10%;font-size:190px}.relic-left{left:7%;top:21%}.relic-right{right:7%;top:70%}.hint{font-size:8px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.title-screen *,.title-screen:before,.title-screen:after{animation:none!important;transition:none!important}}
+
+/* Refonte franche de l'écran d'entrée : composition éditoriale en deux colonnes */
+.title-screen-v2{min-height:100svh;padding:0 clamp(20px,5vw,76px) 72px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,#3b2856 0%,#1d1930 34%,#0d0c18 68%,#07070e 100%)}
+.title-screen-v2:before{inset:-15%;background:radial-gradient(ellipse at 74% 48%,#a78bff24,transparent 34%),radial-gradient(ellipse at 20% 75%,#c18a4a14,transparent 32%);animation:drift 20s ease-in-out infinite alternate}
+.title-screen-v2:after{inset:0;background:linear-gradient(90deg,#090912 0%,#090912cc 38%,transparent 72%),linear-gradient(0deg,#07070e 0%,transparent 24%,transparent 80%,#07070e88 100%);animation:none}
+.title-topline{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:24px 0;border-bottom:1px solid #ffffff18;color:#e8d5ac;font:800 11px Georgia,serif;letter-spacing:.2em}
+.title-brand-mark{font-size:22px;color:#d9bd83;text-shadow:0 0 15px #b69aff88}
+.title-top-tag{margin-left:auto;color:#928aa4;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.22em}
+.title-stage{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.95fr);align-items:center;gap:20px;flex:1;width:min(1240px,100%);margin:0 auto}
+.title-copy{position:relative;z-index:3;padding:42px 0 32px;max-width:620px}
+.title-kicker{display:flex;align-items:center;gap:10px;color:#d4bd91;font-size:10px;font-weight:800;letter-spacing:.28em}
+.title-kicker span{width:26px;height:1px;background:#d4bd91}
+.title-screen-v2 .game-title{font-size:clamp(54px,8vw,106px);line-height:.88;letter-spacing:.025em;margin:28px 0 18px;text-shadow:0 6px 45px #a88bff55}
+.title-screen-v2 .game-title em{font-style:normal;color:#b9a2ed;text-shadow:0 0 40px #9874d988}
+.title-screen-v2 .game-title span{font:800 10px Inter,system-ui,sans-serif;letter-spacing:.46em;color:#d4bd91;margin-top:22px}
+.title-screen-v2 .tagline{font:italic 22px Georgia,serif;color:#e9dfcb;margin:0 0 14px}
+.title-screen-v2 .title-intro{font-size:14px;line-height:1.8;color:#aaa4b9;max-width:470px;margin:0 0 30px}
+.title-screen-v2 .play-btn{min-width:220px;justify-content:space-between;padding:18px 23px;font-size:13px;letter-spacing:.22em;border-radius:4px}
+.title-screen-v2 .title-footnote{font-size:9px;letter-spacing:.22em;color:#8f879f;margin-top:28px}
+.title-screen-v2 .title-footnote i{font-style:normal;color:#d8b977;padding:0 7px}
+.title-art{position:relative;min-height:min(65vh,620px);height:100%;display:grid;place-items:center;isolation:isolate}
+.title-art-backdrop{position:absolute;width:min(43vw,550px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8c68b64a 0%,#44315e2b 40%,transparent 70%);filter:blur(8px);animation:artBreath 6s ease-in-out infinite}
+.title-art-ring{position:absolute;width:min(38vw,470px);aspect-ratio:1;border:1px solid #d5bd8438;border-radius:50%;transform:rotateX(62deg) rotate(-25deg);box-shadow:0 0 30px #a78bff18}
+.ring-a{animation:artSpin 45s linear infinite}.ring-b{width:min(31vw,390px);border-style:dashed;border-color:#c3a5ed55;transform:rotateX(68deg) rotate(35deg);animation:artSpin 70s linear infinite reverse}
+.title-moon{position:absolute;width:min(22vw,265px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4d8 0%,#d4b5e9 12%,#806b9d 40%,#28233e 70%,#100e1c 100%);box-shadow:0 0 50px #c7a6ff55,0 0 120px #a17edb33;opacity:.72}
+.title-obelisk{position:relative;z-index:2;width:clamp(115px,17vw,205px);height:clamp(280px,44vh,460px);display:grid;place-items:center;clip-path:polygon(50% 0,87% 14%,100% 100%,0 100%,13% 14%);background:linear-gradient(90deg,#090912,#27213a 22%,#655477 48%,#211b32 72%,#080810);border:1px solid #d9c18c;filter:drop-shadow(0 25px 35px #000b);animation:obeliskFloat 7s ease-in-out infinite}
+.title-obelisk:before{content:"";position:absolute;inset:12px 17px 0;border:1px solid #d5bd8455;clip-path:polygon(50% 0,87% 14%,100% 100%,0 100%,13% 14%)}
+.title-obelisk span{font-size:clamp(54px,8vw,88px);color:#e5d3ad;text-shadow:0 0 28px #c1a0f4;transform:translateY(-8px)}
+.title-card-ghost{position:absolute;z-index:3;right:4%;bottom:12%;width:clamp(110px,14vw,165px);height:clamp(160px,22vw,230px);border:1px solid #d9bd83;border-radius:9px;background:linear-gradient(155deg,#382c4b,#14121f 70%);box-shadow:0 20px 50px #000b,0 0 30px #b69aff44;transform:rotate(9deg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px;animation:cardDrift 6s ease-in-out infinite}
+.ghost-card-rarity{font-size:8px;letter-spacing:.22em;color:#e7c77e}.ghost-card-symbol{font-size:clamp(48px,6vw,72px);color:#c6b0e8;text-shadow:0 0 24px #a78bff}.ghost-card-name{text-align:center;font:700 10px Georgia,serif;letter-spacing:.12em;color:#f0dfbd}
+.title-art-sparks{position:absolute;bottom:8%;left:10%;color:#e7c77e;letter-spacing:.5em;opacity:.8;text-shadow:0 0 16px #e7c77e}
+.title-screen-v2 .title-bottom{position:relative;z-index:2;bottom:auto;left:auto;right:auto;border-top:1px solid #ffffff18;padding-top:18px;margin:0 auto;width:min(1240px,100%);color:#8f879f}
+.title-music-btn{position:absolute;z-index:4;right:clamp(18px,4vw,55px);top:22px;display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #d4bd9155;border-radius:30px;background:#151322cc;color:#e7d6b5;font-size:11px;letter-spacing:.04em;backdrop-filter:blur(10px)}
+.title-music-btn:hover{border-color:#e9c77e;background:#29213b}
+.title-music-btn span{font-size:10px}
+@keyframes artSpin{to{transform:rotateX(62deg) rotate(335deg)}}@keyframes artBreath{50%{transform:scale(1.13);opacity:.7}}@keyframes obeliskFloat{50%{transform:translateY(-12px)}}@keyframes cardDrift{50%{transform:translateY(-13px) rotate(5deg)}}
+@media(max-width:760px){.title-screen-v2{padding:0 22px 76px}.title-topline{padding:18px 0;font-size:9px}.title-top-tag{display:none}.title-stage{grid-template-columns:1fr;gap:0;align-content:center}.title-copy{padding:50px 0 20px}.title-screen-v2 .game-title{font-size:clamp(52px,14vw,84px);margin:22px 0 14px}.title-screen-v2 .tagline{font-size:18px}.title-screen-v2 .title-intro{font-size:12px;max-width:420px}.title-art{position:absolute;inset:5% -18% 0 30%;min-height:0;opacity:.33;pointer-events:none}.title-art-backdrop{width:85vw}.title-art-ring{width:72vw}.ring-b{width:58vw}.title-moon{width:42vw}.title-obelisk{height:48vh;width:22vw}.title-card-ghost{right:7%;bottom:18%;width:100px;height:145px}.title-screen-v2 .title-bottom{gap:9px;font-size:7px;letter-spacing:.08em}.title-music-btn{top:auto;bottom:65px;right:22px;padding:8px 11px}.title-music-btn span{font-size:9px}}
+@media(max-width:390px){.title-screen-v2{padding-left:17px;padding-right:17px}.title-screen-v2 .game-title{font-size:48px}.title-screen-v2 .title-bottom{gap:6px;font-size:6px}.title-music-btn{right:17px}}
+@media(prefers-reduced-motion:reduce){.title-screen-v2 *,.title-screen-v2:before,.title-screen-v2:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section class="screen title-screen" id="titleScreen">
- <div class="stars" aria-hidden="true"></div>
- <div class="title-mist" aria-hidden="true"></div><div class="title-orbit orbit-one" aria-hidden="true"></div><div class="title-orbit orbit-two" aria-hidden="true"></div>
- <div class="title-ruins ruins-left" aria-hidden="true">♜</div><div class="title-ruins ruins-right" aria-hidden="true">♜</div>
- <div class="floating-relic relic-left" aria-hidden="true">✧</div><div class="floating-relic relic-right" aria-hidden="true">♢</div>
- <div class="title-content">
-  <div class="title-kicker"><span></span> UN UNIVERS DARK FANTASY <span></span></div>
-  <div class="sigil-wrap"><div class="sigil-halo"></div><div class="sigil">☠</div><div class="sigil-rune">✦</div></div>
-  <h1 class="game-title">ETERNAL GHOST<span>TRADING CARD GAME</span></h1>
-  <p class="tagline">« Les ombres se souviennent de toi. »</p>
-  <p class="title-intro">Le voile entre les mondes s'efface. Collectionne des âmes oubliées, forge ton équipe et défie les créatures des royaumes perdus.</p>
-  <button class="play-btn" id="playBtn"><span class="play-icon">▶</span> ENTRER DANS LE SANCTUAIRE <span class="play-arrow">↗</span></button>
-  <div class="hint">COLLECTE <i>✦</i> ÉVOLUE <i>✦</i> AFFRONTE LES TÉNÈBRES</div>
+<section class="screen title-screen title-screen-v2" id="titleScreen">
+ <div class="stars" aria-hidden="true"></div><div class="title-mist" aria-hidden="true"></div>
+ <div class="title-topline"><span class="title-brand-mark">☠</span><span>ETERNAL GHOST TCG</span><span class="title-top-tag">UN JEU DE CARTES DARK FANTASY</span></div>
+ <div class="title-stage">
+  <div class="title-copy">
+   <div class="title-kicker"><span></span> LE VOILE SE DÉCHIRE <span></span></div>
+   <h1 class="game-title">ETERNAL<br><em>GHOST</em><span>TRADING CARD GAME</span></h1>
+   <p class="tagline">Les ombres se souviennent de toi.</p>
+   <p class="title-intro">Entre dans un monde oublié. Collectionne des créatures légendaires, bâtis ton équipe et affronte les puissances qui hantent les cinq royaumes.</p>
+   <button class="play-btn" id="playBtn"><span class="play-icon">▶</span> JOUER <span class="play-arrow">↗</span></button>
+   <div class="title-footnote">COLLECTE <i>✦</i> ÉVOLUE <i>✦</i> SURVIS</div>
+  </div>
+  <div class="title-art" aria-hidden="true">
+   <div class="title-art-backdrop"></div><div class="title-art-ring ring-a"></div><div class="title-art-ring ring-b"></div>
+   <div class="title-moon"></div><div class="title-obelisk"><span>☠</span></div>
+   <div class="title-card-ghost"><span class="ghost-card-rarity">MYTHIQUE</span><span class="ghost-card-symbol">♜</span><span class="ghost-card-name">LE GARDIEN<br>DES OMBRES</span></div>
+   <div class="title-art-sparks">✦　·　✧　·　✦</div>
+  </div>
  </div>
- <div class="title-bottom" aria-hidden="true"><span>5 ROYAUMES À EXPLORER</span><i></i><span>DES ÂMES À COLLECTIONNER</span><i></i><span>UN DESTIN À ÉCRIRE</span></div>
+ <div class="title-bottom"><span>5 ROYAUMES À EXPLORER</span><i></i><span>DES ÂMES À COLLECTIONNER</span><i></i><span>UN DESTIN À ÉCRIRE</span></div>
+ <button class="title-music-btn" id="titleMusicToggle" type="button" aria-label="Activer ou couper la musique d'ambiance">♫ <span>Activer la musique</span></button>
 </section>
 <div id="game">
  <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource">✧ <b id="fragments">500</b> fragments</div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="65"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
@@ -733,7 +778,7 @@ function startAmbientMusic(scene='hub'){
 }
 function uiSfx(kind='open'){if(!soundEnabled)return;if(kind==='open'){tone(392,.22,'sine',.018,0);tone(587.33,.32,'sine',.014,.08);tone(783.99,.42,'sine',.009,.16)}else if(kind==='buy'||kind==='claim'){tone(523.25,.18,'sine',.035,0);tone(659.25,.24,'sine',.03,.1);tone(783.99,.38,'sine',.024,.2)}else if(kind==='enter'){tone(196,.42,'triangle',.03,0,-55);tone(293.66,.55,'sine',.02,.12);tone(392,.7,'sine',.014,.24)}}
 function battleSfx(kind){if(!soundEnabled)return;if(kind==='swing'){tone(260,.16,'sawtooth',.025,0,-205);tone(520,.11,'triangle',.012,.025,-350)}else if(kind==='enemyHit'){tone(82,.28,'sawtooth',.055,0,-48);tone(145,.2,'triangle',.035,.025,-90);tone(310,.1,'square',.012,.04,-190)}else if(kind==='victory'){[523.25,659.25,783.99,1046.5].forEach((n,i)=>tone(n,1.3,'sine',.055,i*.22));[261.6,392,523.2].forEach((n,i)=>tone(n,1.8,'sine',.035,.18+i*.2));return}if(kind==='hit'){tone(130,.22,'sine',.035,0);tone(196,.28,'sine',.018,.025)}else if(kind==='special'){tone(293.66,.75,'sine',.045,0);tone(440,.9,'sine',.028,.12);tone(587.33,.8,'sine',.018,.24)}else if(kind==='defeat'){[220,196,174.61].forEach((n,i)=>tone(n,.9,'sine',.035,i*.22))}}
-function setSoundEnabled(on){soundEnabled=on;$('soundToggle').textContent=on?'♫ Son : activé':'♫ Son : coupé';if(on){if($('titleScreen').style.display!=='none'){startAmbientMusic('title');return}const arena=$('battleArena');if(arena&&!arena.classList.contains('hidden'))startAmbientMusic(bossMood?'boss':'battle');else{const active=document.querySelector('.page.active');startAmbientMusic(active?active.id:'hub')}}else stopBattleMusic()}
+function setSoundEnabled(on){soundEnabled=on;$('soundToggle').textContent=on?'♫ Son : activé':'♫ Son : coupé';const titleButton=$('titleMusicToggle');if(titleButton)titleButton.innerHTML=on?'♫ <span>Musique activée</span>':'♫ <span>Activer la musique</span>';if(on){if($('titleScreen').style.display!=='none'){startAmbientMusic('title');return}const arena=$('battleArena');if(arena&&!arena.classList.contains('hidden'))startAmbientMusic(bossMood?'boss':'battle');else{const active=document.querySelector('.page.active');startAmbientMusic(active?active.id:'hub')}}else stopBattleMusic()}
 
 function save(){localStorage.setItem('eg_coins',spectralCoins);localStorage.setItem('eg_fragments',fragments);localStorage.setItem('eg_cards',JSON.stringify(cards));localStorage.setItem('eg_wins',JSON.stringify(wins));localStorage.setItem('eg_loot',JSON.stringify(loot));localStorage.setItem('eg_boss_shards',JSON.stringify(bossShards));localStorage.setItem('eg_crafted_bosses',JSON.stringify(craftedBosses));$('fragments').textContent=fragments}
 
@@ -783,6 +828,12 @@ $('playBtn').addEventListener('click',()=>{
  window.setTimeout(()=>{title.style.display='none';title.setAttribute('aria-hidden','true');game.classList.remove('entering')},620);
  window.setTimeout(()=>{if(!localStorage.getItem('eg_tutorial_seen'))openGuide()},760);
 });
+$('titleMusicToggle').addEventListener('click',()=>{
+ if(soundEnabled){setSoundEnabled(false);$('titleMusicToggle').innerHTML='♫ <span>Activer la musique</span>'}
+ else{setSoundEnabled(true);audioReady();startAmbientMusic('title');$('titleMusicToggle').innerHTML='♫ <span>Musique activée</span>'}
+});
+try{startAmbientMusic('title')}catch(err){}
+
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 function roll(p){let n=Math.random()*100,s=0;for(let i=0;i<p.length;i++){s+=p[i];if(n<s)return rarity[i]}return 'Commune'}
 let revealIndex=0,revealCards=[],revealPackName='';
