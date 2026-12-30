@@ -1203,9 +1203,46 @@ function saveDaily(){localStorage.setItem('eg_daily',JSON.stringify(daily));loca
 function addDailyProgress(key,n=1){daily.counts[key]=(daily.counts[key]||0)+n;saveDaily()}
 const missionDefs=[{id:'wins',name:'Remporter 2 combats',desc:'Gagne deux combats ou niveaux.',goal:2,reward:120},{id:'boosters',name:'Ouvrir 1 booster',desc:'Révèle un booster de cinq cartes.',goal:1,reward:90},{id:'kills',name:'Vaincre 8 ennemis',desc:'Élimine huit adversaires en aventure.',goal:8,reward:140},{id:'upgrades',name:'Améliorer 1 carte',desc:'Fais progresser une carte de ta collection.',goal:1,reward:110}];
 function updateWallet(){if($('fragments'))$('fragments').textContent=fragments;if($('spectralCoins'))$('spectralCoins').textContent=spectralCoins;if($('essenceCount'))$('essenceCount').textContent=loot.essence||0;if($('catalystCount'))$('catalystCount').textContent=loot.catalyst||0}
- function marketOfferIndex(slot){let seed=Number(parisDay().replaceAll('-',''))+slot*37;return (seed*9301+49297)%pool.length}
+function marketOfferIndex(slot){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=type=>Number(parts.find(item=>item.type===type)?.value||0);
+ const seed=part('year')*10000+part('month')*100+part('day')+Math.max(0,Math.floor(Number(slot)||0))*37;
+ return ((seed*9301+49297)%pool.length+pool.length)%pool.length;
+}
 function marketBuy(type,price,idx){if(spectralCoins<price){uiSfx('open');$('marketLog').textContent='Tu ne possèdes pas assez de pièces spectrales.';return}spectralCoins-=price;if(type==='card'){const p=pool[idx];cards.push({name:p[0],kind:p[1],art:p[2],atk:p[3],hp:p[4],rarity:poolRarities[idx],level:1,xp:0,sourceId:'market:'+p[0]})}else if(type==='fragments')fragments+=25;else if(type==='essence')loot.essence=(loot.essence||0)+1;else if(type==='catalyst')loot.catalyst=(loot.catalyst||0)+1;else if(type==='pack'){const ix=Math.floor(Math.random()*pool.length),p=pool[ix];cards.push({name:p[0],kind:p[1],art:p[2],atk:p[3],hp:p[4],rarity:poolRarities[ix],level:1,xp:0})}save();saveDaily();renderMarket();uiSfx('buy');$('marketLog').textContent='Achat effectué : ton objet a été ajouté à ton inventaire.'}
-function renderMarket(){daily=dailyData();updateWallet();$('marketBalance').textContent='🪙 '+spectralCoins+' pièces spectrales · ✧ '+fragments+' fragments · ✨ '+(loot.essence||0)+' essences · 🔷 '+(loot.catalyst||0)+' catalyseurs · renouvellement à minuit (heure de Paris)';const offers=$('marketDaily');offers.innerHTML='';for(let i=0;i<3;i++){const ix=marketOfferIndex(i),p=pool[ix],price=500+rarity.indexOf(poolRarities[ix])*350,d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art"></div><span class="rarity"></span><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('.card-art').textContent=p[2];d.querySelector('.rarity').textContent=poolRarities[ix];d.querySelector('h3').textContent=p[0];d.querySelector('p').textContent=p[1]+' · '+price+' pièces';d.querySelector('button').onclick=()=>marketBuy('card',price,ix);offers.appendChild(d)}const items=[['fragments','25 fragments classiques','🧩',180],['essence','1 essence spectrale','✨',220],['catalyst','1 catalyseur d’amélioration','🔷',450],['pack','Carte aléatoire du marché','🎴',350]];$('marketItems').innerHTML='';items.forEach(([type,name,art,price])=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="card-art">'+art+'</div><h3></h3><p></p><button class="primary">Acheter</button>';d.querySelector('h3').textContent=name;d.querySelector('p').textContent=price+' pièces spectrales';d.querySelector('button').onclick=()=>marketBuy(type,price);$('marketItems').appendChild(d)})}
+function renderMarket(){
+ daily=dailyData();
+ updateWallet();
+ const balance=$('marketBalance'),offers=$('marketDaily'),itemsRoot=$('marketItems'),log=$('marketLog');
+ if(!balance||!offers||!itemsRoot||!log)return;
+ balance.textContent='🪙 '+spectralCoins+' pièces spectrales · ✧ '+fragments+' fragments · ✨ '+(loot.essence||0)+' essences · 🔷 '+(loot.catalyst||0)+' catalyseurs · renouvellement à minuit (heure de Paris)';
+ offers.innerHTML='';
+ for(let i=0;i<3;i++){
+  const ix=marketOfferIndex(i),p=pool[ix];
+  if(!p)continue;
+  const cardPrice=500+Math.max(0,rarity.indexOf(poolRarities[ix]))*350;
+  const d=document.createElement('article');d.className='card market-offer-card';
+  d.innerHTML='<div class="card-art"></div><span class="rarity"></span><h3></h3><p></p><button class="primary" type="button"></button>';
+  d.querySelector('.card-art').textContent=p[2];
+  d.querySelector('.rarity').textContent=poolRarities[ix]||'Commune';
+  d.querySelector('h3').textContent=p[0];
+  d.querySelector('p').textContent=p[1]+' · '+cardPrice+' pièces spectrales';
+  const buy=d.querySelector('button');buy.textContent=spectralCoins>=cardPrice?'Acheter':'Pièces insuffisantes';buy.disabled=spectralCoins<cardPrice;buy.style.opacity=buy.disabled?'.55':'1';
+  buy.onclick=()=>marketBuy('card',cardPrice,ix);
+  offers.appendChild(d);
+ }
+ if(!offers.children.length)offers.innerHTML='<p class="muted">Les offres du jour seront bientôt disponibles.</p>';
+ const items=[['fragments','25 fragments classiques','🧩',180],['essence','1 essence spectrale','✨',220],['catalyst','1 catalyseur d’amélioration','🔷',450],['pack','Carte aléatoire du marché','🎴',350]];
+ itemsRoot.innerHTML='';
+ items.forEach(([type,name,art,price])=>{
+  const d=document.createElement('article');d.className='card market-item-card';
+  d.innerHTML='<div class="card-art"></div><h3></h3><p></p><button class="primary" type="button"></button>';
+  d.querySelector('.card-art').textContent=art;d.querySelector('h3').textContent=name;d.querySelector('p').textContent=price+' pièces spectrales';
+  const buy=d.querySelector('button');buy.textContent=spectralCoins>=price?'Acheter':'Pièces insuffisantes';buy.disabled=spectralCoins<price;buy.style.opacity=buy.disabled?'.55':'1';
+  buy.onclick=()=>marketBuy(type,price);
+  itemsRoot.appendChild(d);
+ });
+}
 
 function renderHubDashboard(){
  const level=playerProgress.level,need=playerXpRequired(level),winsTotal=Object.values(wins||{}).reduce((a,v)=>a+(Number(v)||0),0);
