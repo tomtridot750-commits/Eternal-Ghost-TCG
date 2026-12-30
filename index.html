@@ -1366,7 +1366,36 @@ function cardArtVariantSvg(item,d){
   else if(tactician)b+='<path d="M245 120l75 -80 75 80" fill="none" stroke="#9fb5d0" stroke-width="13"/><path d="M430 300l105 95m-120 -70l-95 110" stroke="#c5b88e" stroke-width="12"/><circle cx="480" cy="315" r="28" fill="#9fb5d0" opacity=".8"/>';
   else b+='<path d="M210 330l-65 105m285 -105l65 105" stroke="'+trim+'" stroke-width="14"/><path d="M320 340l-40 80h80Z" fill="'+trim+'"/>';
   b+='<path d="M250 295l70 28 70 -28" fill="none" stroke="'+trim+'" stroke-width="12"/><path d="M260 470h120" stroke="#e5d6b7" stroke-opacity=".35" stroke-width="5"/>';
- }else return cardArtSvg(item);
+ }else if(/avatar du tr[oô]ne|souverain|d[eé]voreur astral|astral|entit[eé] souveraine|seigneur des cendres/.test(d)){
+  const fire=/cendre|flamme|bras|feu/.test(d),gold=/tr[oô]ne|souverain|avatar/.test(d);
+  bg=fire?'#29120f':'#171329';accent=fire?'#ff9b4b':gold?'#e7c779':'#b9a2ff';
+  b+='<path d="M215 470l25 -155 80 -65 80 65 25 155Z" fill="'+(fire?'#6a3025':'#3b315b')+'" stroke="'+accent+'" stroke-width="15"/><path d="M260 250l60 -70 60 70 -18 95 -42 35 -42 -35Z" fill="#b68b70" stroke="#27202c" stroke-width="12"/><path d="M250 145l-65 -90 100 45 35 -80 35 80 100 -45 -65 90Z" fill="'+(fire?'#a84b2c':'#b99b57')+'" stroke="'+accent+'" stroke-width="13"/><path d="M250 350l-105 70m245 -70l105 70" stroke="'+accent+'" stroke-width="24" stroke-linecap="round"/><circle cx="320" cy="210" r="20" fill="'+accent+'"/><path d="M320 75V20m-20 35h40" stroke="'+accent+'" stroke-width="10"/>';
+ }else if(/spectre|fant[oô]me|esprit|ombra|morghal|gel[eé]|givre|glace|froid|n[eé]crom|d[eé]chu/.test(d)){
+  const ice=/gel[eé]|givre|glace|froid/.test(d),undead=/n[eé]crom|d[eé]chu/.test(d);
+  bg=ice?'#102333':undead?'#17151d':'#101827';accent=ice?'#a8e7ff':undead?'#c3a47c':'#a9d8ec';
+  if(undead)b+='<path d="M235 465l20 -150 65 -55 65 55 20 150Z" fill="#4a4145" stroke="'+accent+'" stroke-width="12"/><path d="M255 135q65 -85 130 0l-10 115 -55 45 -55 -45Z" fill="#d0c6b0" stroke="#4b4142" stroke-width="12"/><path d="M250 300l-95 110m235 -110l95 110" stroke="#756a60" stroke-width="24"/><path d="M260 190l35 8m50 0l35 -8" stroke="#ff8d4e" stroke-width="13"/>';
+  else b+='<path d="M320 55Q470 105 425 270Q410 345 500 415Q410 455 360 375Q320 450 270 375Q220 455 140 415Q230 335 215 270Q170 105 320 55Z" fill="'+(ice?'#477d9a':'#496d88')+'" stroke="'+accent+'" stroke-width="12"/><path d="M265 215l35 10m40 0l35 -10" stroke="#f1fbff" stroke-width="13" stroke-linecap="round"/><path d="M260 320q60 45 120 0" fill="none" stroke="'+accent+'" stroke-width="9"/>';
+  if(ice)b+='<path d="M190 115l-35 -60 65 30 25 -65 30 80m175 15l35 -60 -65 30 -25 -65 -30 80" fill="none" stroke="#bceeff" stroke-width="13"/>';
+ }else if(/loup|cerf|b[eê]te|pr[eé]dateur|corbeau|charognard|chauve|ail[eé]|oiseau|rampant des racines/.test(d)){
+  const bird=/corbeau|charognard|oiseau|ail[eé]|chauve/.test(d),deer=/cerf/.test(d),wolf=/loup/.test(d);
+  bg=bird?'#171522':'#191713';accent=bird?'#b8a6ce':deer?'#d4b77b':'#c49a70';
+  if(bird)b+='<path d="M190 300Q145 170 255 110Q355 65 430 170L540 125 485 245Q420 340 300 325L210 410Z" fill="#343044" stroke="'+accent+'" stroke-width="13"/><path d="M420 180l125 -30 -80 75Z" fill="#b68a58"/><path d="M270 180l35 12m55 -12l35 12" stroke="#f4d28a" stroke-width="12"/><path d="M250 300l-60 125m150 -95l-10 105" stroke="#b68a58" stroke-width="12"/>';
+  else if(deer)b+='<path d="M220 280l-30 180h45l35 -130 65 0 35 130h45l-30 -180Z" fill="#806044" stroke="#29221e" stroke-width="12"/><path d="M235 145q85 -75 170 0l-15 145 -70 55 -70 -55Z" fill="#98734f" stroke="#30251f" stroke-width="13"/><path d="M255 150l-45 -95 -45 -20m60 85l-5 -80m180 110l45 -95 45 -20m-60 85l5 -80" fill="none" stroke="'+accent+'" stroke-width="14" stroke-linecap="round"/><path d="M275 210l30 8m30 0l30 -8" stroke="#f4d18c" stroke-width="12"/>';
+  else b+='<path d="M205 290l-30 170h55l45 -130h90l45 130h55l-30 -170Z" fill="#75513d" stroke="#2b211d" stroke-width="13"/><path d="M220 150l-65 -80 95 35 70 -65 70 65 95 -35 -65 80 -20 140 -80 60 -80 -60Z" fill="#806047" stroke="#30251f" stroke-width="13"/><path d="M245 150l-35 -105 95 70m90 35l35 -105 -95 70" fill="#9a7656" stroke="#30251f" stroke-width="12"/><path d="M270 210l35 8m30 0l35 -8" stroke="#f0c77c" stroke-width="12"/>';
+  if(wolf)b+='<path d="M245 120l-20 -85 75 55m115 30l20 -85 -75 55" fill="#a27c5d" stroke="#30251f" stroke-width="12"/>';
+ }else if(/rampant|scorpion|ruines|arachn|serpent|venin|toxique/.test(d)){
+  const scorpion=/scorpion|rampant|ruines/.test(d),venom=/venin|toxique/.test(d);
+  bg='#17151b';accent=venom?'#b7d875':'#c59b72';
+  if(scorpion)b+='<path d="M220 300l-100 100m130 -90l-70 130m240 -140l100 100m-130 -90l70 130" fill="none" stroke="#6e5140" stroke-width="25" stroke-linecap="round"/><ellipse cx="320" cy="300" rx="115" ry="90" fill="#76563f" stroke="#211b1b" stroke-width="15"/><path d="M235 260l-55 -70 65 25m160 45l55 -70 -65 25" fill="#8a6546" stroke="#211b1b" stroke-width="12"/><path d="M320 220Q420 115 510 155Q580 185 535 80" fill="none" stroke="#8a6546" stroke-width="35" stroke-linecap="round"/><path d="M520 85l30 -60 35 65Z" fill="'+accent+'" stroke="#211b1b" stroke-width="10"/><path d="M270 290l35 10m30 0l35 -10" stroke="'+accent+'" stroke-width="13"/>';
+  else b+='<path d="M90 410Q30 280 160 245T350 275Q520 300 480 130Q460 55 555 55" fill="none" stroke="#25352e" stroke-width="90" stroke-linecap="round"/><path d="M90 410Q30 280 160 245T350 275Q520 300 480 130Q460 55 555 55" fill="none" stroke="'+(venom?'#718e4b':'#5c8d7c')+'" stroke-width="62" stroke-linecap="round"/><path d="M500 85q-5 -80 75 -55l45 60 -45 70 -65 -5Z" fill="#71917a" stroke="#25352e" stroke-width="12"/><path d="M540 65l40 8" stroke="'+accent+'" stroke-width="12"/>';
+ }else if(/salamandre|flam[eè]che|charognard cendr[eé]|cendre|braise|calcin[eé]|feu/.test(d)){
+  bg='#29130f';accent='#ffb15e';
+  b+='<path d="M320 450Q210 370 245 260Q260 205 305 165Q295 240 350 245Q380 165 420 75Q500 225 425 350Q390 435 320 450Z" fill="#9c3e24" stroke="#3b1a16" stroke-width="13"/><path d="M320 400Q260 330 300 260Q325 225 330 205Q355 270 385 285Q425 350 320 400Z" fill="#f28a36"/><path d="M305 310l-95 70 35 35 100 -60m30 -45l95 70 -35 35 -100 -60" fill="#9a4a2d" stroke="#321b18" stroke-width="12"/><path d="M280 355l35 10m30 0l35 -10" stroke="#ffe0a0" stroke-width="12"/>';
+ }else if(/golem|titan|colosse|pierre|magma|gardien colossal|sentinelle|briseur de roc|éclat de pierre/.test(d)){
+  return cardArtSvg(item);
+ }else{
+  return cardArtSvg(item);
+ }
  return svg(b,bg,accent);
 }
 function cardMarkup(item){const card=document.createElement('article');card.className='card';const rc={'Rare':'rare','Épique':'epic','Légendaire':'legendary','Mythique':'mythic'}[item.rarity]||'';if(rc)card.classList.add(rc);const art=document.createElement('div');art.className='card-art';art.innerHTML=cardArtHTML(item);const tag=document.createElement('span');tag.className='rarity';tag.textContent=item.rarity;const title=document.createElement('h3');title.textContent=item.name;const desc=document.createElement('p');desc.textContent=item.kind;const stats=document.createElement('p');stats.className='stats';stats.textContent='ATQ '+item.atk+' · PV '+item.hp;card.append(art,tag,title,desc,stats);return card}
