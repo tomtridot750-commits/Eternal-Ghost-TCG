@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tomtridot750-commits.github.io/Eternal-Ghost-TCG/sitemap.xml
