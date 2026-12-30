@@ -1287,10 +1287,28 @@ function cardArtSvg(item){
 }
 function cardArtHTML(item,cls){
  const label=String(item.name||'Illustration').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
- const portraits={};
  const d=(String(item.name||'')+' '+String(item.kind||'')).toLocaleLowerCase('fr');
- const portrait=portraits[item.name];
- const src=portrait?'assets/cards/'+portrait:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
+ const portraits={
+  ghost:'https://cdn.pixabay.com/photo/2025/12/29/08/21/ghost-spirit-10040798_1280.png',
+  skeleton:'https://cdn.pixabay.com/photo/2026/10/28/11/51/11-51-34-976_1280.png',
+  goblin:'https://cdn.pixabay.com/photo/2021/09/03/22/40/warrior-6596702_1280.png',
+  golem:'https://cdn.pixabay.com/photo/2025/01/05/01/24/ai-generated-9311108_1280.png',
+  serpent:'https://cdn.pixabay.com/photo/2016/12/30/11/08/snake-1940343_1280.png',
+  mage:'https://cdn.pixabay.com/photo/2020/03/04/09/27/women-4901069_1280.png',
+  assassin:'https://cdn.pixabay.com/photo/2020/05/26/14/33/assassin-5223336_1280.png',
+  necromancer:'https://cdn.pixabay.com/photo/2018/06/04/04/14/necromancer-3452376_1280.jpg'
+ };
+ const portrait=/golem|titan|colosse|pierre|magma|gardien colossal|sentinelle/.test(d)?portraits.golem:
+  /gobelin|goblin/.test(d)?portraits.goblin:
+  /squelette|skeleton|mort-vivant|revenant/.test(d)?portraits.skeleton:
+  /serpent|cobra|vip[eè]re|basilic|dragon/.test(d)?portraits.serpent:
+  /fant[oô]me|spectre|esprit|wraith|ombre/.test(d)?portraits.ghost:
+  /n[eé]cro|lich|mortuaire/.test(d)?portraits.necromancer:
+  /assassin|voleur|ombrelame/.test(d)?portraits.assassin:
+  /mage|sorci[eè]re|chaman|enchanteur|magicien/.test(d)?portraits.mage:
+  /paladin|chevalier|guerrier|ranger|chasseur|exploratrice|inquisiteur|tacticien|berserker/.test(d)?portraits.assassin:
+  portraits.ghost;
+ const src=portrait||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
  return '<img class="'+(cls||'')+'" alt="'+label+'" loading="lazy" decoding="async" src="'+src+'">';
 }
 function cardArtVariantSvg(item,d){
