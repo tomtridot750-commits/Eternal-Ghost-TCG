@@ -898,6 +898,29 @@ body.in-battle #battleContinue{align-self:center}
   #teamCards .team-pick .pick-art,.pick-art{height:105px!important}
   .fighter-art,.enemy-art{height:92px!important}
 }
+
+/* En-tête compact : il ne doit pas recouvrir le contenu pendant le défilement */
+#game .topbar{position:relative!important;top:auto!important;z-index:5;min-height:0;padding:6px 10px!important;gap:6px!important;align-items:center}
+#game .topbar .brand{font-size:clamp(11px,2vw,16px);line-height:1.15}
+#game .topbar .resource-wallet{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:5px 8px;font-size:10px;line-height:1.2}
+#game .topbar .resource-wallet span{white-space:nowrap}
+#game .topbar .player-progress{flex:0 1 165px;min-width:110px;max-width:165px;padding:4px 7px}
+#game .topbar .player-progress-top{font-size:9px;gap:4px}
+#game .topbar .player-progress-top b{font-size:12px}
+#game .topbar .player-xp-label,#game .topbar .player-next-unlock{font-size:8px}
+#game .topbar .player-xp-track{height:4px;margin:3px 0}
+#game .topbar .sound-bar{padding:2px 4px;gap:4px}
+#game .topbar .sound-bar button{padding:4px 6px;font-size:9px}
+#game .topbar .sound-bar input{width:42px}
+@media(max-width:680px){
+ #game .topbar{position:relative!important;top:auto!important;display:flex;flex-wrap:wrap;gap:5px!important;padding:5px 8px!important}
+ #game .topbar .brand{flex:0 0 auto;max-width:none}
+ #game .topbar .resource-wallet{flex:1 1 190px;min-width:0;gap:4px 7px;padding:4px 6px;font-size:9px}
+ #game .topbar .player-progress{order:initial;flex:1 1 135px;min-width:120px;max-width:190px;padding:4px 6px}
+ #game .topbar .sound-bar{order:initial;flex:0 1 auto;margin-left:auto;max-width:150px}
+ #game .topbar .sound-bar input{width:36px}
+}
+
 </style>
 </head>
 <body>
@@ -924,7 +947,7 @@ body.in-battle #battleContinue{align-self:center}
  <button class="title-music-btn" id="titleMusicToggle" type="button" aria-label="Activer ou couper la musique d'ambiance">♫ <span>Lancer la musique</span></button>
 </section>
 <div id="game">
- <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource resource-wallet"><span>✧ <b id="fragments">500</b> fragments</span><span>🪙 <b id="spectralCoins">0</b> pièces</span><span>✨ <b id="essenceCount">0</b> essences</span><span>🔷 <b id="catalystCount">0</b> catalyseurs</span></div><div class="player-progress" id="playerProgress" aria-label="Progression du joueur"><div class="player-progress-top"><span>⭐ NIVEAU <b class="player-level-number">1</b></span><span class="player-xp-label">0 / 200 XP</span></div><div class="player-xp-track"><div class="player-xp-fill"></div></div><div class="player-next-unlock">Prochain palier : niveau 5</div></div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="65"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
+ <header class="topbar"><div class="brand">☠ ETERNAL GHOST TCG</div><div class="resource resource-wallet"><span>✧ <b id="fragments">500</b> fragments</span><span>🪙 <b id="spectralCoins">0</b> pièces</span><span>✨ <b id="essenceCount">0</b> essences</span><span>🔷 <b id="catalystCount">0</b> catalyseurs</span></div><div class="player-progress" id="playerProgress" aria-label="Progression du joueur"><div class="player-progress-top"><span>⭐ NIVEAU <b class="player-level-number">1</b></span><span class="player-xp-label">0 / 200 XP</span></div><div class="player-xp-track"><div class="player-xp-fill"></div></div><div class="player-next-unlock">Prochain palier : niveau 5</div></div><div class="sound-bar"><button id="soundToggle" type="button">♫ Son : activé</button><label for="soundVolume">Volume</label><input id="soundVolume" type="range" min="0" max="100" value="40"><span id="soundStatus" class="sound-status">Ambiance du sanctuaire</span></div></header>
  <main class="layout">
   <section id="hub" class="page active">
    <div class="welcome"><div class="eyebrow">Le voile est levé</div><h2>Bienvenue, collectionneur.</h2><p>Les royaumes murmurent ton nom. Prépare tes cartes, rassemble tes fragments et avance dans les terres oubliées.</p><button id="replayGuide" class="guide-mini-button" type="button" aria-label="Revoir le didacticiel" title="Revoir le didacticiel">✦ Guide</button></div>
@@ -1021,7 +1044,7 @@ if(!cards.length){cards=[
  {name:'Flamèche',kind:'Salamandre de feu',art:'🔥',atk:350,hp:400,rarity:'Rare',level:1,xp:0,sourceId:'starter:flameche'}
  ];localStorage.setItem('eg_cards',JSON.stringify(cards));}
 // Ambiance et effets sonores générés localement avec Web Audio (aucun fichier externe).
-let audioCtx=null,musicNodes=[],musicGains=[],musicTimer=null,soundEnabled=true,soundVolume=.65,bossMood=false;
+let audioCtx=null,musicNodes=[],musicGains=[],musicTimer=null,soundEnabled=true,soundVolume=.4,bossMood=false;
 function audioReady(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
 function tone(freq,duration,type='sine',gain=.08,when=0,slide=0){const ctx=audioReady();if(!ctx||!soundEnabled)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(25,freq+slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*soundVolume),t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.03)}
 function stopBattleMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}musicNodes.forEach(n=>{try{n.stop()}catch(e){}});musicNodes=[];musicGains=[]}
