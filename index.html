@@ -1288,27 +1288,7 @@ function cardArtSvg(item){
 function cardArtHTML(item,cls){
  const label=String(item.name||'Illustration').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
  const d=(String(item.name||'')+' '+String(item.kind||'')).toLocaleLowerCase('fr');
- const portraits={
-  ghost:'https://cdn.pixabay.com/photo/2025/12/29/08/21/ghost-spirit-10040798_1280.png',
-  skeleton:'https://cdn.pixabay.com/photo/2026/10/28/11/51/11-51-34-976_1280.png',
-  goblin:'https://cdn.pixabay.com/photo/2021/09/03/22/40/warrior-6596702_1280.png',
-  golem:'https://cdn.pixabay.com/photo/2025/01/05/01/24/ai-generated-9311108_1280.png',
-  serpent:'https://cdn.pixabay.com/photo/2016/12/30/11/08/snake-1940343_1280.png',
-  mage:'https://cdn.pixabay.com/photo/2020/03/04/09/27/women-4901069_1280.png',
-  assassin:'https://cdn.pixabay.com/photo/2020/05/26/14/33/assassin-5223336_1280.png',
-  necromancer:'https://cdn.pixabay.com/photo/2018/06/04/04/14/necromancer-3452376_1280.jpg'
- };
- const portrait=/golem|titan|colosse|pierre|magma|gardien colossal|sentinelle/.test(d)?portraits.golem:
-  /gobelin|goblin/.test(d)?portraits.goblin:
-  /squelette|skeleton|mort-vivant|revenant/.test(d)?portraits.skeleton:
-  /serpent|cobra|vip[eè]re|basilic|dragon/.test(d)?portraits.serpent:
-  /fant[oô]me|spectre|esprit|wraith|ombre/.test(d)?portraits.ghost:
-  /n[eé]cro|lich|mortuaire/.test(d)?portraits.necromancer:
-  /assassin|voleur|ombrelame/.test(d)?portraits.assassin:
-  /mage|sorci[eè]re|chaman|enchanteur|magicien/.test(d)?portraits.mage:
-  /paladin|chevalier|guerrier|ranger|chasseur|exploratrice|inquisiteur|tacticien|berserker/.test(d)?portraits.assassin:
-  null;
- const src=portrait||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
+ const src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
  return '<img class="'+(cls||'')+'" alt="'+label+'" loading="lazy" decoding="async" src="'+src+'">';
 }
 function cardArtVariantSvg(item,d){
@@ -1347,6 +1327,17 @@ function cardArtVariantSvg(item,d){
   else if(brawler)b+='<path d="M225 270l95 35 95 -35 40 145H185Z" fill="#4a4240" stroke="#9b8872" stroke-width="12"/><path d="M180 285l-75 95 55 30 80 -80m220 -45l75 95 -55 30 -80 -80" fill="none" stroke="#b9a78a" stroke-width="25"/><path d="M260 320l60 30 60 -30" stroke="#d1bd95" stroke-width="14"/>';
   else b+='<path d="M235 270l85 35 85 -35 35 145H200Z" fill="#5b4b37" stroke="#a18b60" stroke-width="10"/><path d="M455 250l85 140" stroke="#8a6c45" stroke-width="16"/><path d="M515 360l60 20 -45 50Z" fill="#c0c3bd"/>';
   bg='#171a14';accent='#b9a16d';
+ }else if(/araign|spider|tisseuse|veuve|mygale/.test(d)){
+  const tiny=/petite|jeune|bébé|larve/.test(n),giant=/géante|colossale|reine|ancienne|titan|boss/.test(n),venom=/venin|toxique|venimeuse/.test(n);
+  const shell=venom?'#486b42':giant?'#302637':'#46334f',shine=venom?'#b8e477':giant?'#d18bdb':'#b99acb',sw=giant?29:tiny?13:20,scale=giant?1.18:tiny?.72:1;
+  b+='<g transform="translate(320 250) scale('+scale+') translate(-320 -250)" fill="none" stroke="#17131d" stroke-width="'+(sw+13)+'" stroke-linecap="round" stroke-linejoin="round"><path d="M285 235L155 105 65 75M275 250L125 205 45 235M270 270L125 335 65 415M295 285L220 390 185 455M355 235L485 105 575 75M365 250L515 205 595 235M370 270L515 335 575 415M345 285L420 390 455 455"/></g>';
+  b+='<g transform="translate(320 250) scale('+scale+') translate(-320 -250)"><ellipse cx="320" cy="275" rx="'+(giant?112:tiny?55:82)+'" ry="'+(giant?125:tiny?62:94)+'" fill="'+shell+'" stroke="#17131d" stroke-width="16"/><ellipse cx="320" cy="160" rx="'+(giant?74:tiny?38:55)+'" ry="'+(giant?68:tiny?34:50)+'" fill="'+(venom?'#58794b':'#60446b')+'" stroke="#17131d" stroke-width="13"/><path d="M270 130l-25 -65 45 38m80 27l25 -65 -45 38" fill="'+shell+'" stroke="#17131d" stroke-width="11"/>';
+  for(let q=0;q<4;q++){const ex=276+q*29;b+='<circle cx="'+ex+'" cy="158" r="'+(giant?12:tiny?5:8)+'" fill="'+(venom?'#d9f27b':'#ffb9e8')+'" stroke="#1b1520" stroke-width="4"/>';}
+  b+='<path d="M278 196l-18 25m102 -25l18 25" stroke="'+shine+'" stroke-width="8" stroke-linecap="round"/><path d="M280 310q40 28 80 0" fill="none" stroke="'+shine+'" stroke-opacity=".65" stroke-width="7"/>';
+  if(giant)b+='<path d="M245 265l-70 -25 22 65m198 -40l70 -25 -22 65" fill="none" stroke="'+shine+'" stroke-width="12"/><path d="M320 65v-35m-18 35h36" stroke="'+shine+'" stroke-width="8"/>';
+  if(venom)b+='<path d="M285 205l-20 30m90 -30l20 30" stroke="#c9f27d" stroke-width="9"/><circle cx="320" cy="345" r="13" fill="#b8e477"/>';
+  b+='</g><path d="M90 445Q320 390 550 445" fill="none" stroke="'+shine+'" stroke-opacity=".45" stroke-width="5"/>';
+  bg='#17101d';accent=shine;
  }else if(/squelette|nécro|osseux|osric|morthan/.test(d)){
   const knight=/chevalier|garde|morthan/.test(n),archer=/arbal|chasseur|archer/.test(n),lancer=/lancier|soldat/.test(n);
   b+='<path d="M275 280l-30 150 45 10 35 -100 35 100 45 -10 -30 -150Z" fill="#49434a" stroke="#25242b" stroke-width="11"/><path d="M270 190l-65 35 -20 105 48 15 55 -85m64 -70l65 35 20 105 -48 15 -55 -85" fill="url(#steel)" stroke="#25242b" stroke-width="11"/><path d="M260 110q60 -60 120 0l-5 110 -55 50 -55 -50Z" fill="#d2c8b2" stroke="#4c4542" stroke-width="10"/>'+eyes(285,160,'#ff8a43')+eyes(355,160,'#ff8a43')+'<path d="M295 215l25 15 25 -15" fill="none" stroke="#6b554d" stroke-width="8"/>';
