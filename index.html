@@ -1307,7 +1307,7 @@ function cardArtHTML(item,cls){
   /assassin|voleur|ombrelame/.test(d)?portraits.assassin:
   /mage|sorci[eè]re|chaman|enchanteur|magicien/.test(d)?portraits.mage:
   /paladin|chevalier|guerrier|ranger|chasseur|exploratrice|inquisiteur|tacticien|berserker/.test(d)?portraits.assassin:
-  portraits.ghost;
+  null;
  const src=portrait||'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(cardArtVariantSvg(item,d));
  return '<img class="'+(cls||'')+'" alt="'+label+'" loading="lazy" decoding="async" src="'+src+'">';
 }
